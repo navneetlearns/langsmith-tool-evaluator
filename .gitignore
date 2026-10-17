@@ -15,6 +15,7 @@ venv/
 
 # Logs
 *.log
+logs/*.json
 
 # QA screenshots (regenerate with: python3 scripts/qa_dashboards.py)
 qa/

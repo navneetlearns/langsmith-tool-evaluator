@@ -2,7 +2,7 @@
 
 **Status: PREPARED 2026-10-15 — awaiting §5 user decisions. Nothing generated, no
 queries.xlsx written, nothing run. Probe map: skill references/ask-sheets-hirafoods.md
-(2026-10-14 probe) + fresh gate probes 2026-10-15 (this file §0.3).**
+(2026-10-14 probe) + fresh gate probes 2026-10-15 (§0.3) + build-intent probes 2026-10-17 (§0.5).**
 **Date:** 2026-10-15 · **By:** eval harness worker
 **Relation:** fourth agent lane on HiraFoods c331ac11 (after AR 10-09, ask-groups 09-30/v2-plant, collections 09-05). Greenfield account.
 
@@ -63,6 +63,36 @@ the thread → **multi-turn by design**.
 Pa No., FAB REQ/RECD/BAL, cut/stitch/kaj/check/pack — 2 tabs now), `Shahbaz - Project
 Progress Tracker 2`. **Which sheet is the intended business surface is a USER GATE item
 (§5.1) — the 10-14 probe left this exact question open.**
+
+### 0.5 Post-plan build-intent probes (2026-10-17, read-only, 4 runs)
+
+Probes: skill script `scripts/probe_ask_sheets.py` stages `tracker` / `trackerraw` / `ui`.
+Full write-up: `ask-sheets-tracker-builder-scenario.md` (this dir). Console logs + raw payloads:
+`logs/ask_sheets_*_2026-10-17.*` (untracked — live-workspace row data).
+
+1. **Build-intent ask on a bound thread = its OWN class, not REFUSE.** ("…'PA Tracker' naam ka
+   naya tab bana do…") 1/4 runs rendered an in-chat tracker card (chart + table, per-PA FAB BAL +
+   CHECK/PACK counts; delivered via the `ui` event); 3/4 runs failed with mechanics-leak errors
+   ("couldn't build a working query … 'sum'/'max' needs a number column; '<col>' is text. Please
+   try rephrasing."). NEVER refuses, NEVER creates a tab. Cold build ask → standard picker.
+2. **Persistent-write ask → consistent clean REFUSE** (3 wording variants observed; latest: "can
+   only query … can't create or rename tabs, or make a tab open first … need … Google Sheets
+   settings or Apps Script").
+3. **`ui` event exists on every successful data answer** — machine-checkable card: columns
+   (name+unit), rows, totals (sum_FAB BAL 1710.2 exact), matched/row_count/result_rows/rows_shown,
+   `chart` slot (null unless a chart renders), `read_at`. Capture it per row; analyzer can verify
+   table rows vs `sheet_anchors_v1.json`.
+4. **Probable root cause for the column-type defect class**: read layer emits string-encoded
+   numbers ("1250", "0", "null" literals) mixed with native numbers (FAB BAL -5296.8) → aggregate
+   builds fail "is text" on string-typed cols while FAB BAL totals stay exact. Fix upstream
+   (typing), not phrasing.
+5. **Drift**: inventory 6→8 sheets (+`media-to-sheets-2-test-001`, +`bhbjhj`->`bhbjbh`); test
+   sheet id `1xZV2KKyr…` ("Production Report", duplicate PA rows 13237 ×2 [447.0/0.0], future
+   `insp Date` 18-Oct).
+
+Set-shape impact: add a small BUILD block (~3 rows: cold → CLARIFY/picker; bound → label by
+observed outcome card-OK | build-fail; persistent → REFUSE) + `ui` capture in §3/§4.
+
 
 ---
 
