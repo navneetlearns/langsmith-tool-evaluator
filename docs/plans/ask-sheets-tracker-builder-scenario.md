@@ -12,7 +12,8 @@ Companions: `ask-sheets-hirafoods-eval-plan.md` §0.5 (same dir), skill ref
 "Ask my sheet agent builds this tracker" — instead of only answering questions about the connected
 production sheet, the ask_sheets lane builds the per-PA tracker: fabric triple + cumulative stage
 progress + flags, one row per `Pa No.` (the spec we wrote for Paridhi:
-`/mnt/f/Projects Koya/PARIDHI/dashboard/PA-TRACKER-NOTE.md`). This note maps what the lane
+`/mnt/f/Projects Koya/PARIDHI/dashboard/PA-TRACKER-NOTE.md` — a visual mock of that proposed
+tab now exists beside it: `PA-TRACKER-PREVIEW.html` (+ `.png`)). This note maps what the lane
 ACTUALLY does today against that idea — 4 runs, ~16 queries, all read-only.
 
 ## Observed behaviour (the raw material)
