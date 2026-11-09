@@ -6,6 +6,17 @@ closed loop) and reflexion-vs-copilot-analysis.md (the gap this design closes). 
 the Reflexion pattern (Shinn et al., NeurIPS 2023; github.com/noahshinn/reflexion) applied
 to the ZoChief LangGraph graph (agent-design-notes.md).
 
+> **Update 2026-11-09 — scope split + three corrections.** The finance-specific deployment
+> is now specified in `finance-agent-memory-design.md` (PROPOSED). Three corrections from
+> Anthropic's measured memory results supersede parts of this doc: (1) failure-only writing
+> is harmful — a "record only failures" rule cost both Opus 5 and Opus 4.7 most of their
+> memory gain, so capture validated successes too; (2) a lesson must be verified against
+> the source transcript, not just diagnosed (the §4.1 writer has no evidence check); (3) a
+> flat cap-5 lesson list needs a representation layer — a per-workspace wiki with a small
+> injected index. The Reflexion loop, lesson-store shape, isolation, expiry, kill switch
+> and delta gating here remain valid. Finance moves FIRST for the narrow clarify-quality
+> scope, not last as §7 recommends.
+
 ## 1. Problem
 The copilot's correctness is frozen into the system (gold-SQL catalogue, guardrails,
 catalog semantics, refusal boundaries) — there is NO runtime learning from failures. A
