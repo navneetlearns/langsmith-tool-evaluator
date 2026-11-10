@@ -10,6 +10,10 @@ the Claude Cookbook "Dreaming with a dynamic workflow" (Brad Abrams, published 2
 Exact figures from both are quoted in §2; the article's prose omits the CL-Bench scores
 ("a noticeable boost"), so only the text-quoted numbers are used here.
 
+Rev 2, 2026-11-10: added §2.3 (independent CL-Bench paper), §2.4 (practitioner reception
+and risk notes), guardrail 6 (memory as untrusted input), the three-arm control in §6, and
+the new sources in §10. Docs only; the design and its gates are unchanged.
+
 ## 1. Problem
 
 The finance agent's correctness is frozen into the system: the 34-metric gold-SQL
@@ -118,6 +122,35 @@ Cost and limits (exact, from the run output):
 - Nightly cron at 1 AM exports sessions created since the last run start; only finished
   (idle/terminated) sessions; a failed night keeps its window and retries; no review by
   default, so a bad transcript can reach the agent the next morning.
+
+### 2.3 Independent benchmark context — CL-Bench paper (rev 2)
+
+The post draws its learning-loop evidence from CL-Bench 1.0's database task. The benchmark's
+own paper (Asawa et al., arXiv 2606.05661, Jun 2026; six expert-validated domains) is more
+pessimistic: agents overfit immediate observations and fail to reuse knowledge across
+instances; dedicated memory systems do NOT fix this, and naive in-context learning
+outperformed systems built for memory management. Gains over stateless baselines are modest.
+
+Read together: memory pays on tasks with learnable latent structure when the model writes
+verified rules (Anthropic's selected task); it is not a general continual-learning fix. This
+does not change the narrow scope here — term→metric clarify bindings are exactly a recurring
+latent structure — but it sets the bar in §6: a stateless control and a gain metric, never
+absolute scores alone.
+
+### 2.4 Practitioner reception and risk notes (rev 2)
+
+- Reception (HN 187 pts / 103 comments; daily.dev aggregate, 84 comments, ~20% positive /
+  30% mixed / 50% skeptical): dominant critiques are that "dreaming" anthropomorphizes, that
+  notes are markdown injected into context and often ignored, that writes duplicate, and
+  that users disable auto-memory and prune most of what it writes. Defenders credit the
+  empirical evidence at scale and the "purpose, not procedure" rule.
+- Security: Anthropic's docs warn that a read-write memory store can be written by
+  untrusted input (prompt injection) and later read as trusted; read-only mounts are
+  recommended. Dreaming makes persistence subtler because consolidation can launder an
+  injected claim.
+- Known failure modes from the post: a wrong note rides into every session that loads it;
+  a wiki can outgrow its source (Borges); the injected layer costs tokens every session and
+  longer instruction files reduce adherence.
 
 ## 3. What changes in `memory-layer-design.md`
 
@@ -239,12 +272,19 @@ pass. A `memory_on` flag per workspace/agent is the kill switch.
 3. Expiry + cap (default TTL: 30d workspace notes, 7d thread notes — revisable).
 4. Catalogue/guardrail supremacy; a contradicting note yields and is flagged.
 5. Audit section in every eval run: notes injected, which fired, verdicts.
+6. Memory is untrusted input: notes are data, never instructions; injected content cannot
+   override the catalogue or guardrails, and consumers mount the store read-only.
 
 ## 6. Eval plan (ON vs OFF)
 
 Baseline: the user's 30 CFO questions (ANSWER 9 / CLARIFY 12 / REFUSE 9). v2 state:
 20 answered, 5 clarify parks, 0 errors, median 21.4s / max 30.7s; known regression:
 literal "[unverified]" 2→48 across 15 answers.
+
+Control (rev 2): because CL-Bench's own paper found dedicated memory systems can underperform
+naive ICL, run three arms — stateless (v2), naive-ICL-style (the same reference/lesson text
+appended to the prompt with no dream pass), and the full design. Report the gain versus the
+stateless arm; absolute scores are not evidence of learning.
 
 Run the same set, same workspace, memory ON vs OFF. Endpoints:
 
@@ -306,6 +346,13 @@ if the same trace is re-processed.
   https://www.anthropic.com/research/components-of-agent-memory
 - Claude Cookbook, "Dreaming with a dynamic workflow", Brad Abrams, 2026-11-02:
   https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow
+- Claude Dreams API docs (research preview): https://platform.claude.com/docs/en/managed-agents/dreams
+- CL-Bench paper (independent counter-evidence), arXiv 2606.05661, Jun 2026:
+  https://arxiv.org/abs/2606.05661
+- Follow-up research note (article + reception + risks):
+  `~/AgentWork/research/anthropic-agent-memory-dreaming.md`
+- Reception threads: https://news.ycombinator.com/item?id=50402212 ;
+  https://daily.dev/posts/the-components-of-agent-memory-znmbyqhjz
 - `memory-layer-design.md` (2026-09-29, PROPOSED) — Reflexion skeleton, guardrails, gates.
 - `agent-eval-strategy.md` — four-agent model, delta gating, G5 closed loop.
 - `reflexion-vs-copilot-analysis.md` — the runtime-learning gap.

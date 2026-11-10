@@ -9,8 +9,10 @@ Root holds folders only (README is the index):
 - `scripts/` — all Python (pipeline, eval_cli, renderers, generators, probes; SCRIPT_DIR = repo root)
 - `docs/plans/` — eval plans + strategy/analysis docs (eval_plan, agent-eval-strategy,
   agent-eval-learning-resources, all *-eval-plan, reflexion-vs-copilot-analysis, memory-layer-design,
-  finance-agent-memory-design — 2026-11-09 PROPOSED, finance clarify-ledger + metric-wiki design
-  applying Anthropic's agent-memory article and the dreaming cookbook (docs only, no code),
+  finance-agent-memory-design — 2026-11-09 PROPOSED (rev 2 2026-11-10: + independent CL-Bench
+  counter-evidence, reception/risk notes, three-arm eval control), finance clarify-ledger +
+  metric-wiki design applying Anthropic's agent-memory article and the dreaming cookbook
+  (docs only, no code),
   ask-groups-reflect-node-test-plan — EXECUTED 2026-09-29, verdict negative;
   goal-super-agent-architecture — 2026-09-30, committed 79f6551;
   ask-groups-kccl-multiturn-eval-plan — CANCELED 2026-09-28, decision trail;
