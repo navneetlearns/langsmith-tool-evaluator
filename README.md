@@ -75,6 +75,16 @@ python3 scripts/build_dashboard.py --account finance
 | AR Agent | 56 (user set) | 8 | WhatsApp↔ERP reconciliation, commitments, invoices (Zainab) | v2 run 2026-09-24 (56/56, EVAL_READOUT_v1) · v3 re-run 2026-10-09: q1–q35 only (35 live, 0 errors, avg 26.9s) — judged 10 solid / 4 partial / 5 honest can’t-do / 5 false-unavailable refusals / 1 wrong / 10 no-answer · **v4 2026-10-13: those 10 no-answer rows re-run alone → 10/10 ANSWERED, 0 errors, avg 50.8s** — the empties are transient (0/10 had an interrupt in either run), judged 7 answered / 3 scoped honest refusals / 0 wrong; bill 15293 confirmed not-in-ERP for a 3rd run → the query-set anchor is wrong, not the lookup. Readout EVAL_READOUT_v2.md (+ Addendum 2) · q36–q56 + CLARIFY controls still unrun · dashboard NOT rebuilt for v4 |
 | Ask My Sheets (ask_sheets) | 9 probe queries | — | HiraFoods ws c331ac11, connected Google Sheets, dedicated sheets subgraph (lane discovered via template enumeration — no local files existed) | **probe only 2026-10-14, NO eval**: chat-style wire, tools=[] faithful (NO tool events — grade behaviour + provenance footers + arithmetic, never tool_calls); picker UX = CLARIFY class (even nonexistent sheet names get the picker, no "no such sheet" refusal); multi-turn by design (pick binds sheet per thread); FAB BAL arithmetic verified exact; defects: picker-turn answer contradicts itself run-to-run, post-bind column-type misread, register flips, one negative latency; **build-intent probes 2026-10-17** (bound "build a 'PA Tracker' tab" ask → in-chat tracker card 1/4 runs / build-fail 3/4; explicit persistent ask → clean refusal; `ui` SSE event = gradeable card; scenario: `docs/plans/ask-sheets-tracker-builder-scenario.md`). Probe: skill `scripts/probe_ask_sheets.py` (in-memory override, nothing written); map: skill `references/ask-sheets-hirafoods.md`. Sibling lane zo_merge deployed, NOT probed |
 
+**Lane health probe (2026-11-16, NOT an eval):** `docs/plans/2026-11-16-hirafoods-lane-health-probe.md` —
+one query per `chatTemplateCode` on hirafoods, phrased as the label the user taps. 7 lanes enumerated;
+`order_to_dispatch` answers `threads/init` with **HTTP 403 "This chat template is not enabled for the
+workspace"** (listed as deployed, unreachable in fact) · AR lane flaky (first run: "can't access the
+payment follow-up threads") and non-deterministic (10 vs 20 customers for the identical query) ·
+`ask_chats` answered from 3–9 Nov on 16 Nov (tagged window a week stale) · `general` is chat-search
+with a 24h default window, not an order book · finance OK 15.2s (₹17,53,80,337 / 1,558 debtors) ·
+`sendOtp` 502s at the KrakenD gateway intermittently while the rest of the API is healthy (retry, don't
+declare auth dead). Recipe: skill `zotok-copilot-eval` → `references/lane-health-probe.md`.
+
 **Strategy & learning docs (2026-09-28, committed):** `docs/plans/agent-eval-strategy.md` — four-agent
 operating model (AR + Finance + order-to-dispatch + Ask My Groups): pillar contracts, delta-vs-
 baseline gating with significance, classification-churn metric, golden-set governance, online layer.
