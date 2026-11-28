@@ -1,0 +1,45 @@
+[
+ {
+  "q": "send window 6 am se 11 pm kar do",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\nAap kis cheez ka window 6 am se 11 pm karwana chahte hain?\n\n_Sent by ZöChief_",
+    "type": "text",
+    "buttons": null,
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ },
+ {
+  "q": "reminders abhi bhejo",
+  "a": [
+   {
+    "text": "Shall I put an AI worker on collecting your dues?\n\nIt follows up with your customers daily.",
+    "type": "interactive",
+    "buttons": [
+     {
+      "id": "zochief:run:remind.debtors",
+      "title": "Yes"
+     },
+     {
+      "id": "zochief:dues:later",
+      "title": "Later"
+     }
+    ],
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ }
+]

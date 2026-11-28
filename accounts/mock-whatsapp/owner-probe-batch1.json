@@ -1,0 +1,108 @@
+[
+ {
+  "q": "statement send karo",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\nI can send text messages to your customers, but not files like invoices or PDFs yet.\n\n_Sent by ZöChief_",
+    "type": "text",
+    "buttons": null,
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ },
+ {
+  "q": "April se ab tak ka ledger chahiye",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*₹93,000 pending · 4 customers*\n\n• Ali Wiring Works ₹48,000\n• Shaikh Electricals ₹25,000\n• Kapoor Light House ₹12,000\n…and 1 more\n_From your Tally list, sent 28 Nov_\n\nShall I put an AI worker on it?",
+    "type": "interactive",
+    "buttons": [
+     {
+      "id": "zochief:run:remind.debtors",
+      "title": "Yes"
+     },
+     {
+      "id": "zochief:dues:full",
+      "title": "Full list"
+     }
+    ],
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ },
+ {
+  "q": "pichle saal ka ledger bhej do",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*₹93,000 pending · 4 customers*\n\n• Ali Wiring Works ₹48,000\n• Shaikh Electricals ₹25,000\n• Kapoor Light House ₹12,000\n…and 1 more\n_From your Tally list, sent 28 Nov_\n\nShall I put an AI worker on it?",
+    "type": "interactive",
+    "buttons": [
+     {
+      "id": "zochief:run:remind.debtors",
+      "title": "Yes"
+     },
+     {
+      "id": "zochief:dues:full",
+      "title": "Full list"
+     }
+    ],
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ },
+ {
+  "q": "bank details bhejo",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\nKisko bank details bhejni hain?\n\n_Sent by ZöChief_",
+    "type": "text",
+    "buttons": null,
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ },
+ {
+  "q": "credit days kitne hai mere",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*WhatsApp chats mein aapke credit days ka koi fixed number mention nahi hai; sirf alag-alag payment promises hain.*\n\n• Fixed credit-day number mentioned: *0*\n• Payment promises found: *5*\n• Rafiq Ahmed · shaam tak payment · 2026-10-31T10:41+05:30\n• Farhan Ali · agle din site par payment · 2026-11-04T18:07+05:30\n• Imran Shaikh · agle din subah payment · 2026-11-02T17:58+05:30\n_…and 2 more_\n_Caveat: Formal credit policy ya fixed credit days nahi mile; chats mein sirf payment timing ke alag-alag commitments hain._\n\n_Sent by ZöChief_",
+    "type": "interactive",
+    "buttons": null,
+    "cta": {
+     "text": "See full answer",
+     "url": "https://short.zotok.ai/NcQCv9v6"
+    }
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ]
+ }
+]

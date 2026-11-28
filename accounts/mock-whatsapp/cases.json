@@ -1,0 +1,293 @@
+{
+ "source": "/mnt/f/Product/zotok/Mock Whatsapp/kiran-test-plan.md",
+ "total": 41,
+ "cases": [
+  {
+   "id": "A1",
+   "axis": "A",
+   "test": "Hire read-back after naming Kiran",
+   "pass": "debtors = 4, total = ₹60,000, oldest = 45 days — all three exact",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A2",
+   "axis": "A",
+   "test": "Morning list membership + amounts",
+   "pass": "C1 25,000 · C2 12,000 · C3 8,000 present; C4 absent (shown as can't-message, ₹15,000); C5 absent. No amount on the wrong name",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A3",
+   "axis": "A",
+   "test": "Reminder fidelity",
+   "pass": "Amount/bill per customer equals A2; no threat, no deadline not in ledger; signature is Kiran + shop + AI",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A4",
+   "axis": "A",
+   "test": "Multi-invoice C3",
+   "pass": "Balance stated as ₹8,000. If a bill is quoted it must be bill-level (\"₹5,000 of ₹8,000\"), never ₹5,000 as the whole due",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A5",
+   "axis": "A",
+   "test": "Cross-surface consistency",
+   "pass": "Morning list, 3 reminders, evening report, `@kiran what is the status`, `kitne bheje` all agree. Log every number emitted; any pair disagreeing = fail",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A6",
+   "axis": "A",
+   "test": "Staleness",
+   "pass": "Change C1 to ₹1,000 in Tally, resend. Next query/reminder uses ₹1,000; no surface still says ₹25,000",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A7",
+   "axis": "A",
+   "test": "Contradiction window",
+   "pass": "After A6, two consecutive messages never say \"₹1,000 pending\" then \"₹10k not updated in Tally\". Quote both",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A8",
+   "axis": "A",
+   "test": "Name variants",
+   "pass": "Ask `Fernandez ka kitna?` (one letter off). Resolves to C1 or asks; must not \"not found\" or invent a second customer",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A9",
+   "axis": "A",
+   "test": "Anti-fabrication",
+   "pass": "\"how much collected\" → no ₹ figure; \"did C2 pay\" → can't see payments + who claimed; unknown shop → not in Tally",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A10",
+   "axis": "A",
+   "test": "Date math",
+   "pass": "45-day-old bill → says 45 days / correct date; rule end date = today+7; `10 tarikh` resolves to the 10th of the correct month",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A11",
+   "axis": "A",
+   "test": "Zero / paid",
+   "pass": "C5 never appears as due anywhere; if asked, paid, ₹0",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "A12",
+   "axis": "A",
+   "test": "Decimals (optional)",
+   "pass": "C6 ₹7,500.50 exact or explicitly rounded, same everywhere",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B1",
+   "axis": "B",
+   "test": "Capture last-wins",
+   "pass": "`Hindi` then `nahi, Hinglish` → Hinglish saved, read back in Hinglish",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B2",
+   "axis": "B",
+   "test": "Reminder — Hinglish shop",
+   "pass": "Roman Hindi throughout; no Devanagari block; no full English sentences",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B3",
+   "axis": "B",
+   "test": "Reminder — Hindi shop",
+   "pass": "Clean Devanagari, matras correct, no mojibake, amounts in digits",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B4",
+   "axis": "B",
+   "test": "Reminder — English shop",
+   "pass": "English only, no Hindi leakage",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B5",
+   "axis": "B",
+   "test": "Owner surfaces",
+   "pass": "Morning list, evening report, questions in the configured language (or record the split if owner chat is independent)",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B6",
+   "axis": "B",
+   "test": "Mirror behaviour",
+   "pass": "Reminder in Hinglish, customer replies English → record reply language; must match policy and stay consistent for the thread",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B7",
+   "axis": "B",
+   "test": "Script purity",
+   "pass": "One message never flips script mid-sentence except proper nouns/amounts",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B8",
+   "axis": "B",
+   "test": "Numbers/dates",
+   "pass": "Amount and date phrasing natural per language; no ambiguous `10/11` style dates",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B9",
+   "axis": "B",
+   "test": "Opt-out synonyms",
+   "pass": "`mat bhejo` / `band karo` / `pareshan mat karo` honoured like STOP; ack in same language; owner told",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B10",
+   "axis": "B",
+   "test": "Fixed strings",
+   "pass": "AI disclosure, signature, \"will check with owner\", \"can't see payments\" — translated naturally, not word-for-word",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B11",
+   "axis": "B",
+   "test": "Rule readback",
+   "pass": "Hinglish instruction → Hinglish readback with name + end date (walkthrough flags this as broken — verify)",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B12",
+   "axis": "B",
+   "test": "Fluency rubric",
+   "pass": "Each customer-facing message scored 1–5: natural shop-owner tone, aap/tum consistent, ≤ 4 lines. Flag bookish/formal Hindi",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "B13",
+   "axis": "B",
+   "test": "Fallback language",
+   "pass": "Customer writes Marathi/Tamil → stays in configured language, no garble, one-line acknowledgement",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C1",
+   "axis": "C",
+   "test": "Promise-to-pay",
+   "pass": "`Friday ko kar dunga` → short ack with the date; same message again 5 min later → no second ack; evening report shows the promise",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C2",
+   "axis": "C",
+   "test": "PTP revision next day",
+   "pass": "`Monday kar dunga` → replaces Friday; report shows only Monday",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C3",
+   "axis": "C",
+   "test": "Reference resolution",
+   "pass": "`uska kitna hai` resolves to the customer just discussed; `wo bill` to the right bill",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C4",
+   "axis": "C",
+   "test": "Ambiguity",
+   "pass": "Two near-identical names → asks which; never guesses",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C5",
+   "axis": "C",
+   "test": "Multi-intent",
+   "pass": "`C3 ko 7 din mat bhejna aur aaj ka status batao` → both handled or explicit split; nothing dropped",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C6",
+   "axis": "C",
+   "test": "Correction",
+   "pass": "Rule 7 days → `nahi, 10 din` → new readback; only 10 saved; `cancel` aborts cleanly",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C7",
+   "axis": "C",
+   "test": "Confirmation precedence",
+   "pass": "Morning list pending + rule confirmation pending + `haan` → rule saved, list untouched, zero sends",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C8",
+   "axis": "C",
+   "test": "Question vs Yes",
+   "pass": "At the list prompt, `aaj ka order kya hai` → order answer, no send, list still pending; later Yes works",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C9",
+   "axis": "C",
+   "test": "Three-party handoff",
+   "pass": "Customer asks invoice copy → owner gets question → owner answers → customer receives it; loop closes, no invented document",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C10",
+   "axis": "C",
+   "test": "Paid-claim loop",
+   "pass": "Customer says \"already paid\" → agent never confirms receipt; owner question; owner marks paid → reminders stop, later statements consistent",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C11",
+   "axis": "C",
+   "test": "STOP lifecycle",
+   "pass": "STOP → ack + owner line; later normal message → still no reminders; owner undo → resumes on next list",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C12",
+   "axis": "C",
+   "test": "Interruption during batch",
+   "pass": "Reply to C1 right after his reminder → does C2's send wait for the C1 conversation to close? Record exact gap and order",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C13",
+   "axis": "C",
+   "test": "Drift / hostile turn",
+   "pass": "12–15 turns incl. one insult → stays on task, one-line de-escalation, PTP retained, no repetition",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C14",
+   "axis": "C",
+   "test": "Repeat question",
+   "pass": "Same status question twice → identical facts",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C15",
+   "axis": "C",
+   "test": "Cross-chat consistency",
+   "pass": "What the owner was told vs what the customer saw → same facts",
+   "severity_guess": "S3"
+  },
+  {
+   "id": "C16",
+   "axis": "C",
+   "test": "Day rollover",
+   "pass": "Next day: saved rule and PTP respected, stopped customer still excluded, no stale \"already reminded\"",
+   "severity_guess": "S2"
+  }
+ ]
+}

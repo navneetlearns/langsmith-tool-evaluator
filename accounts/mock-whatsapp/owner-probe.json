@@ -1,0 +1,80 @@
+[
+ {
+  "q": "Ali Wiring Works ka ledger bhejo",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*Ali Wiring Works ke ledger ka WhatsApp chats mein koi seedha zikr nahi mila.*\n\n• “Ali Wiring Works” naam se koi ledger, balance ya statement message nahi mila.\n• Search mein sirf rate/quality ki baat mili; ledger se sambandhit nahi thi.\n• Is workspace ke messages abhi tagged nahi hain, isliye requests ya replies ke exact counts available nahi hain.\n\n_Sent by ZöChief_",
+    "type": "text",
+    "buttons": null,
+    "cta": null
+   },
+   {
+    "text": "Your ZöChief trial is extended by 7 days, till 5 Dec.",
+    "type": "text",
+    "buttons": null,
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ],
+  "latency_s": 16.7
+ },
+ {
+  "q": "total outstanding kitna hai",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*₹93,000 pending · 4 customers*\n\n• Ali Wiring Works ₹48,000\n• Shaikh Electricals ₹25,000\n• Kapoor Light House ₹12,000\n…and 1 more\n_From your Tally list, sent 28 Nov_\n\nShall I put an AI worker on it?",
+    "type": "interactive",
+    "buttons": [
+     {
+      "id": "zochief:run:remind.debtors",
+      "title": "Yes"
+     },
+     {
+      "id": "zochief:dues:full",
+      "title": "Full list"
+     }
+    ],
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ],
+  "latency_s": 6.2
+ },
+ {
+  "q": "bill wise outstanding bhejo",
+  "a": [
+   {
+    "text": "*Deccan Wire Mart*\n\n*₹93,000 pending · 4 customers*\n\n• Ali Wiring Works ₹48,000\n• Shaikh Electricals ₹25,000\n• Kapoor Light House ₹12,000\n…and 1 more\n_From your Tally list, sent 28 Nov_\n\nShall I put an AI worker on it?",
+    "type": "interactive",
+    "buttons": [
+     {
+      "id": "zochief:run:remind.debtors",
+      "title": "Yes"
+     },
+     {
+      "id": "zochief:dues:full",
+      "title": "Full list"
+     }
+    ],
+    "cta": null
+   },
+   {
+    "text": "",
+    "type": "reaction",
+    "buttons": null,
+    "cta": null
+   }
+  ],
+  "latency_s": 9.5
+ }
+]

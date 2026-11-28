@@ -38,6 +38,18 @@ python3 scripts/copilot_query_pipeline.py --account hirafoods  # 80 Tally/ERP qu
 python3 scripts/run_agent_evals.py --account finance   # 30 CFO insight queries (agent template, 2026-09-18)
 python3 scripts/run_agent_evals.py --account ar-agent  # 56 AR queries (Zainab) — v2 done 2026-09-24; v3 = 35-query re-run (q1–q35) DONE 2026-10-09; **v4 2026-10-13 = the 10 v3 no-answer rows only, 10/10 answered (they do NOT reproduce)** — see EVAL_READOUT_v2.md "Addendum 2"
 python3 scripts/probe_ar_hirafoods_gate.py --account hirafoods-ar  # READ-ONLY 6-probe gate (ledger/signal/identity/B2 join) before any AR run
+
+### 1b. Mock WhatsApp collections eval (`accounts/mock-whatsapp/`)
+
+The Kiran/James payment-collection agent on the fake WhatsApp surface
+(`api.zotok.ai/hub/copilot/mock-whatsapp`). Same eval repo, separate surface: a stdlib client
+(`mockwa.py`) creates a shop, forces a known ledger, drives the owner and customer chats, and
+captures every reply. Seed corpora: `seeds-ledger.json` (35 ledger/reconciliation/authority
+cases) and `seeds-payments.json` (40 payment-claim, screenshot, bank/UPI and combined cases).
+Runner: `run_ledger_eval.py --follow` waits for a real reminder in the 10–18 IST gate, then
+injects the seed as that customer. Read `docs-eval-baseline-2026-11-28.md` before scoring —
+it pins the deployed build and the reply matrix. QA docs and the issue sheet live in
+`/mnt/f/Product/zotok/Mock Whatsapp/`.
 python3 scripts/run_agent_evals.py --account hirafoods-ar   # 32 AR queries on HiraFoods c331ac11 — v2 DONE 2026-10-09, 32/32, 0 errors (generator: scripts/gen_ar_hirafoods_queries.py)
 python3 scripts/run_agent_evals.py --account ask-groups # Ask Groups first GRADED run (phase 1.4 of strategy) — recon done, not graded
 python3 scripts/run_agent_evals.py --account ask-groups-koya # Koya ws 72157c26 (login 7903329975) — 30 re-anchored queries (21/4/5); v1 run 2026-10-01 DONE 30/30, 0 fabrication; AI second-opinion review folded in (accounts/ask-groups-koya/EVAL_READOUT_v1.md); next run = user's own 30-query set

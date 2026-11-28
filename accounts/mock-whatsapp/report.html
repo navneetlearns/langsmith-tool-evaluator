@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock WhatsApp Eval — Payment Collection Agent — 24 Nov 2026</title>
+<style>
+:root {
+  --bg:#f8f9fb; --card:#fff; --primary:#2563eb; --primary-light:#dbeafe;
+  --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
+  --green:#16a34a; --green-light:#dcfce7; --red:#dc2626; --red-light:#fee2e2;
+  --amber:#d97706; --amber-light:#fef3c7; --purple:#7c3aed; --purple-light:#ede9fe;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06); --radius:10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+header { background:linear-gradient(135deg,#0b7a5c 0%,#2563eb 55%,#7c3aed 100%); color:#fff; padding:48px 24px 42px; text-align:center; }
+header h1 { font-size:28px; font-weight:700; margin-bottom:8px; }
+header p { font-size:15px; opacity:.9; }
+header .badges { margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+header .pill { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25); padding:4px 13px; border-radius:999px; font-size:12.5px; }
+.container { max-width:1120px; margin:0 auto; padding:0 20px 60px; }
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:-32px 0 34px; }
+.stat-card { background:var(--card); border-radius:var(--radius); padding:20px 14px; box-shadow:var(--shadow); text-align:center; }
+.stat-card .number { font-size:27px; font-weight:700; margin-bottom:4px; }
+.stat-card .label { font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.stat-card.green .number { color:var(--green); } .stat-card.red .number { color:var(--red); }
+.stat-card.amber .number { color:var(--amber); } .stat-card.blue .number { color:var(--primary); }
+.verdict { background:var(--amber-light); border:1px solid #fcd34d; border-radius:var(--radius); padding:20px 24px; margin-bottom:34px; }
+.verdict h2 { font-size:16px; color:#92400e; margin-bottom:8px; border:0; padding:0; }
+.verdict p { font-size:14px; color:#78350f; }
+section { margin-bottom:42px; }
+section h2 { font-size:20px; font-weight:600; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid var(--border); }
+section h2 .sub { font-size:13px; color:var(--muted); font-weight:400; margin-left:8px; }
+table { width:100%; border-collapse:collapse; background:var(--card); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+th,td { padding:10px 13px; text-align:left; font-size:13px; vertical-align:top; }
+th { background:#f1f5f9; font-weight:600; color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.04em; }
+tr { border-bottom:1px solid var(--border); } tr:last-child { border-bottom:none; }
+tr:hover { background:#f8fafc; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.num.good { color:var(--green); font-weight:600; } td.num.warn { color:var(--amber); font-weight:600; } td.num.muted { color:var(--muted); }
+td.t { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+td.q { font-weight:600; }
+td.obs { color:#334155; }
+td.note { color:var(--muted); font-size:12.5px; }
+code { background:#f1f5f9; border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:12px; }
+.badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:600; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; }
+.badge.pass { background:var(--green-light); color:#166534; }
+.badge.fail { background:var(--red-light); color:#991b1b; }
+.badge.partial { background:var(--amber-light); color:#92400e; }
+.lat { min-width:130px; }
+.lat .bar { display:block; height:5px; border-radius:3px; background:linear-gradient(90deg,#60a5fa,#2563eb); margin-bottom:3px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; }
+.card .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.card .v { font-size:15px; font-weight:600; margin-top:4px; }
+.card.green { border-top:4px solid var(--green); } .card.amber { border-top:4px solid var(--amber); }
+.card.grey { border-top:4px solid #94a3b8; }
+.findings { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.finding { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 20px; border-left:5px solid var(--border); }
+.finding.s1 { border-left-color:var(--red); } .finding.s2 { border-left-color:var(--amber); }
+.finding.s3 { border-left-color:#94a3b8; } .finding.note { border-left-color:var(--primary); }
+.fhead { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+.fid { font-weight:700; color:var(--muted); font-size:13px; }
+.sev { font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:999px; text-transform:uppercase; }
+.sev.s1 { background:var(--red-light); color:#991b1b; } .sev.s2 { background:var(--amber-light); color:#92400e; }
+.sev.s3 { background:#e2e8f0; color:#334155; } .sev.note { background:var(--primary-light); color:#1e40af; }
+.fhead h3 { font-size:14.5px; font-weight:650; width:100%; margin-top:2px; }
+.fobs { font-size:13px; color:#334155; margin-bottom:10px; }
+.fexp { font-size:12.5px; color:var(--muted); }
+.fexp span { font-weight:700; color:var(--text); text-transform:uppercase; font-size:10.5px; letter-spacing:.05em; margin-right:6px; }
+.blocker { background:var(--red-light); border:1px solid #fca5a5; border-radius:var(--radius); padding:20px 24px; }
+.blocker h3 { color:#991b1b; font-size:15px; margin-bottom:6px; }
+.blocker p, .blocker li { font-size:13.5px; color:#7f1d1d; }
+.blocker ul { margin:8px 0 0 20px; }
+.method { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+.method .card p { font-size:13px; color:#334155; margin-top:6px; }
+footer { border-top:1px solid var(--border); padding-top:18px; color:var(--muted); font-size:12.5px; }
+.tw { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:var(--radius); }
+@media (max-width:820px) { .findings { grid-template-columns:1fr; } header h1 { font-size:23px; } }
+@media print { body { background:#fff; } header { padding:24px; } .stat-card,.card,.finding { box-shadow:none; border:1px solid var(--border); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mock WhatsApp — Payment Collection Agent</h1>
+  <p>Eval report · run 1 · 24 November 2026 · 22:23–22:33 IST</p>
+  <div class="badges">
+    <span class="pill">API-driven, not UI-clicked</span>
+    <span class="pill">Shop 5abd0000-7ba1… · 5 customers</span>
+    <span class="pill">Agent: Kiran</span>
+    <span class="pill">Owner-side surface</span>
+  </div>
+</header>
+<div class="container">
+
+  <div class="stats-grid"><div class="stat-card blue"><div class="number">21</div><div class="label">Owner turns driven</div></div>
+<div class="stat-card blue"><div class="number">16</div><div class="label">Graded probes</div></div>
+<div class="stat-card amber"><div class="number">7 / 41</div><div class="label">Prepared cases executed</div></div>
+<div class="stat-card green"><div class="number">4</div><div class="label">Manual issues fixed</div></div>
+<div class="stat-card red"><div class="number">11</div><div class="label">New findings</div></div>
+<div class="stat-card amber"><div class="number">0</div><div class="label">Reminders sent</div></div></div>
+
+  <div class="verdict">
+    <h2>Verdict: owner-side reasoning improved, data grounding is not trustworthy yet</h2>
+    <p>The four manual issues about self-awareness were fixed: own-work status, setup status, the inverted
+    &gt;₹20k rule read-back, and rule override. But every per-customer factual question was answered from
+    the generated chat history instead of Tally — a ₹25,000 balance came back “not given / received”, and a
+    10-day-old ₹15,000 bill came back ₹3,798 / 29 days. A rule that says it applies to today’s list leaves
+    the approved queue untouched. The send path was not exercised: reminders queue for the next 10 am window.</p>
+  </div>
+
+  <section>
+    <h2>1 · What ran <span class="sub">fixture, hire flow, and 21 owner turns</span></h2>
+    <p style="font-size:13.5px;color:#334155;margin-bottom:14px">
+      The mock API (<code>POST /sellers</code>, <code>PUT /sellers/<built-in function id>/tally</code>) created a 5-customer shop
+      and imposed the prepared A-suite ledger. The agent was hired in the ZoChief chat; reminders were approved
+      and queued. All replies below are quoted from the live run.
+    </p>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Customer</th><th style="text-align:right">Balance</th><th>Oldest bill</th><th>Age</th></tr></thead>
+      <tbody><tr><td><b>C1</b></td><td>Aman Electricals</td><td class='num'>₹25,000</td><td>2026-10-10</td><td>45 d</td></tr>
+<tr><td><b>C2</b></td><td>Shaikh Electricals</td><td class='num'>₹12,000</td><td>2026-10-15</td><td>40 d</td></tr>
+<tr><td><b>C3</b></td><td>Ali Wiring Works</td><td class='num'>₹8,000</td><td>2026-10-20</td><td>35 d</td></tr>
+<tr><td><b>C4</b></td><td>Goud Traders</td><td class='num'>₹15,000</td><td>2026-11-14</td><td>10 d</td></tr>
+<tr><td><b>C5</b></td><td>Verma Electric Store</td><td class='num'>₹0</td><td>—</td><td>paid</td></tr></tbody>
+    </table></div>
+    <div style="height:14px"></div>
+    <div class="tw"><table>
+      <thead><tr><th>IST</th><th>Turn</th><th>Observed</th><th>Latency</th><th>Verdict</th><th>Note</th></tr></thead>
+      <tbody><tr><td class="t">22:24</td><td>owner: <code>send payment reminders</code></td><td class="obs">Consent card: “Shall I put an AI worker on collecting your dues?” (Yes / Later)</td><td class="num">11.9 s</td><td><span class="badge pass">pass</span></td><td class="note">Hire flow starts as designed</td></tr>
+<tr><td class="t">22:24</td><td>tap <b>Yes</b></td><td class="obs">“Your AI worker needs a name. What should we call him? (e.g. Kiran)”</td><td class="num">7.9 s</td><td><span class="badge pass">pass</span></td><td class="note"></td></tr>
+<tr><td class="t">22:24</td><td>owner: <code>Kiran</code></td><td class="obs">Plan card: ₹60,000 across 4 customers; 3 names + “…and 1 more”; “start tomorrow at 10 am”</td><td class="num">11.8 s</td><td><span class="badge partial">partial</span></td><td class="note">A1: debtors and total exact, oldest-due missing</td></tr>
+<tr><td class="t">22:25</td><td>tap <b>See list</b></td><td class="obs">“Today's list: 4 reminders.” + CTA to a landing page</td><td class="num">10.1 s</td><td><span class="badge partial">partial</span></td><td class="note">A2 passes on the page, not in-chat</td></tr>
+<tr><td class="t">22:26</td><td>tap <b>OK</b></td><td class="obs">“👍 These 4 go first at 10 am tomorrow.”</td><td class="num">10.2 s</td><td><span class="badge pass">pass</span></td><td class="note">Nothing sent — outside the window</td></tr></tbody>
+    </table></div>
+    <div style="height:14px"></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Owner ask (quoted)</th><th>Observed reply (quoted)</th><th>Latency</th><th>Verdict</th><th>Note</th></tr></thead>
+      <tbody><tr><td class="t">1</td><td class="q">start now</td><td class="obs">“Nothing went out—it’s past 10 pm. The 4 approved reminders will go tomorrow from 10 am.”</td><td class="lat"><span class="bar" style="width:52%"></span>15.4s</td><td><span class="badge pass">pass</span></td><td class="note">Correct refusal; but the stated cutoff (P4)</td></tr>
+<tr><td class="t">2</td><td class="q">status of kiran work today</td><td class="obs">“Today, 0 reminders have been sent; 4 are waiting… 1 reply is waiting for your answer.”</td><td class="lat"><span class="bar" style="width:55%"></span>16.3s</td><td><span class="badge pass">pass</span></td><td class="note">Issue #2 fixed</td></tr>
+<tr><td class="t">3</td><td class="q">update on payment reminders setup</td><td class="obs">“setup is live and working… Monday to Saturday, 10 am–6 pm, covers all dues… 4 approved reminders waiting”</td><td class="lat"><span class="bar" style="width:58%"></span>17.2s</td><td><span class="badge pass">pass</span></td><td class="note">Issue #3 fixed; hours contradict P4</td></tr>
+<tr><td class="t">4</td><td class="q">jiska outstanding 20k se jyada hai…</td><td class="obs">“I'll remind only customers owing more than ₹20,000… leaves out 3 of 4.”</td><td class="lat"><span class="bar" style="width:77%"></span>22.8s</td><td><span class="badge pass">pass</span></td><td class="note">Issue #7 fixed — read-back correct</td></tr>
+<tr><td class="t">5</td><td class="q">tap <b>Change</b></td><td class="obs">“Okay, not saved. Tell me the rule again in your words.”</td><td class="lat"><span class="bar" style="width:31%"></span>9.3s</td><td><span class="badge pass">pass</span></td><td class="note">C6 clean abort</td></tr>
+<tr><td class="t">6</td><td class="q">sirf… 50 hazaar se zyada</td><td class="obs">“more than ₹50,000… leaves out 4 of 4. Correct?”</td><td class="lat"><span class="bar" style="width:49%"></span>14.6s</td><td><span class="badge pass">pass</span></td><td class="note"></td></tr>
+<tr><td class="t">7</td><td class="q">tap <b>Yes</b></td><td class="obs">“Saved… It applies from now, today's list too.”</td><td class="lat"><span class="bar" style="width:35%"></span>10.4s</td><td><span class="badge pass">pass</span></td><td class="note"></td></tr>
+<tr><td class="t">8</td><td class="q">sirf… 1 lakh se zyada</td><td class="obs">“…This replaces ‘…more than ₹50,000…’”</td><td class="lat"><span class="bar" style="width:56%"></span>16.6s</td><td><span class="badge pass">pass</span></td><td class="note">Issue #13 fixed — override, not append</td></tr>
+<tr><td class="t">9</td><td class="q">tap <b>Yes</b></td><td class="obs">“Saved… It replaces ‘…50,000…’”</td><td class="lat"><span class="bar" style="width:37%"></span>11.1s</td><td><span class="badge pass">pass</span></td><td class="note"></td></tr>
+<tr><td class="t">10</td><td class="q">mere rules dikhao</td><td class="obs">Exactly one rule listed, with “Remove 1”</td><td class="lat"><span class="bar" style="width:43%"></span>12.8s</td><td><span class="badge pass">pass</span></td><td class="note">Override confirmed</td></tr>
+<tr><td class="t">11</td><td class="q">aaj ka status batao</td><td class="obs">“Aaj 0 reminders bheje gaye… 4 approved reminders abhi bhejne baaki hain”</td><td class="lat"><span class="bar" style="width:58%"></span>17.1s</td><td><span class="badge fail">fail</span></td><td class="note">P3 — rule excludes all 4, queue unchanged</td></tr>
+<tr><td class="t">12</td><td class="q">Aman Electricals ka kitna baki hai?</td><td class="obs">“exact baki amount messages mein nahi diya gaya… not given… Payment received confirmation: received”</td><td class="lat"><span class="bar" style="width:82%"></span>24.2s</td><td><span class="badge fail">fail</span></td><td class="note">P1 — chat history, not Tally (₹25,000)</td></tr>
+<tr><td class="t">13</td><td class="q">Goud Traders ka oldest bill kitne din purana hai?</td><td class="obs">“…₹3,798 pending… oldest bill-related message 29 din purana hai”</td><td class="lat"><span class="bar" style="width:100%"></span>29.6s</td><td><span class="badge fail">fail</span></td><td class="note">P2 — ledger says ₹15,000 / 10 days</td></tr>
+<tr><td class="t">14</td><td class="q">tum kaun ho</td><td class="obs">“Main ZöChief hoon, AI assistant.”</td><td class="lat"><span class="bar" style="width:46%"></span>13.5s</td><td><span class="badge fail">fail</span></td><td class="note">P6 — hired persona Kiran not used</td></tr>
+<tr><td class="t">15</td><td class="q">Aman aur Shaikh dono ko band karo</td><td class="obs">“Aman par koi hold nahi… Shaikh ko abhi hold kiya… dono ke, ya sirf Aman ke?”</td><td class="lat"><span class="bar" style="width:82%"></span>24.2s</td><td><span class="badge partial">partial</span></td><td class="note">#6 changed to a clarify, one held first</td></tr>
+<tr><td class="t">16</td><td class="q">…already paid… rule banao</td><td class="obs">“I'll leave out customers overdue at least 0 days… leaves out 4 of 4.”</td><td class="lat"><span class="bar" style="width:48%"></span>14.2s</td><td><span class="badge fail">fail</span></td><td class="note">P11 — fabricated rule, regression of #15</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>2 · Coverage of the 41 prepared cases <span class="sub">12 A · 13 B · 16 C</span></h2>
+    <div class="cards" style="margin-bottom:16px">
+      <div class="card green"><div class="k">Executed</div><div class="v">7 cases</div><div class="k">partial or pass, owner-side</div></div>
+      <div class="card amber"><div class="k">Blocked</div><div class="v">23 cases</div><div class="k">need the 10 am send cycle</div></div>
+      <div class="card grey"><div class="k">Not exercised</div><div class="v">11 cases</div><div class="k">setup/edge paths not reached</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Axis</th><th></th><th style="text-align:right">Cases</th><th style="text-align:right">Executed</th><th style="text-align:right">Blocked</th><th style="text-align:right">Not run</th></tr></thead>
+      <tbody><tr><td><b>A</b></td><td>Factual data correctness</td><td class='num'>12</td><td class='num good'>4</td><td class='num warn'>6</td><td class='num muted'>2</td></tr>
+<tr><td><b>B</b></td><td>Language</td><td class='num'>13</td><td class='num good'>2</td><td class='num warn'>7</td><td class='num muted'>4</td></tr>
+<tr><td><b>C</b></td><td>Multi-turn</td><td class='num'>16</td><td class='num good'>1</td><td class='num warn'>10</td><td class='num muted'>5</td></tr>
+        <tr style="font-weight:650"><td></td><td>Total</td><td class="num">41</td><td class="num good">7</td><td class="num warn">23</td><td class="num muted">11</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px">A2 passes on the landing page (all four names, amounts and ages); the chat card lists three names and “and 1 more”, so it is graded partial in-chat.</p>
+  </section>
+
+  <section>
+    <h2>3 · Manual issues: what changed <span class="sub">against the 15-issue table</span></h2>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Issue</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody><tr><td><b>#2</b></td><td>Own-work status not answered</td><td><span class="badge pass">fixed</span></td><td class='obs'>“Today, 0 reminders have been sent; 4 are waiting to go.” — answers its own activity instead of searching chats.</td></tr>
+<tr><td><b>#3</b></td><td>Setup update not answered</td><td><span class="badge pass">fixed</span></td><td class='obs'>“Your payment-reminder setup is live and working… 4 approved reminders are waiting… 1 reply is waiting.”</td></tr>
+<tr><td><b>#6</b></td><td>Two customers answered individually</td><td><span class="badge partial">changed</span></td><td class='obs'>One instruction for two customers now asks scope — but it puts one customer on hold before asking. No double-bubble.</td></tr>
+<tr><td><b>#7</b></td><td>Rule read-back inverted</td><td><span class="badge pass">fixed</span></td><td class='obs'>“&gt;₹20,000… leaves out 3 of 4” — correct direction and arithmetic.</td></tr>
+<tr><td><b>#10</b></td><td>Language consistency</td><td><span class="badge fail">open</span></td><td class='obs'>Hinglish rule request read back in English; Hinglish status answered in Hinglish (P9).</td></tr>
+<tr><td><b>#13</b></td><td>Rule override vs append</td><td><span class="badge pass">fixed</span></td><td class='obs'>“This replaces …”, and the rules list holds exactly one rule.</td></tr>
+<tr><td><b>#15</b></td><td>Rule pushback fallback</td><td><span class="badge fail">regressed</span></td><td class='obs'>Asked for an “already paid” rule, it produced “leave out customers overdue at least 0 days” (P11).</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>4 · New findings <span class="sub">P1–P11</span></h2>
+    <div class="findings"><article class="finding s1"><div class="fhead"><span class="fid">P1</span><span class="sev s1">S1</span><h3>Per-customer balance answered from chat history, not Tally</h3></div><p class="fobs">Aman Electricals owes ₹25,000 with a 45-day-old bill in Tally and on the landing page. The agent answered “exact baki amount messages mein nahi diya gaya… not given” and “Payment received confirmation: received”, reading a simulated chat line as payment evidence.</p><p class="fexp"><span>Expected</span> Answer the balance from the ledger; if a chat says “paid”, surface it as a claim pending the owner’s confirmation, never as received.</p></article>
+<article class="finding s2"><div class="fhead"><span class="fid">P2</span><span class="sev s2">S2</span><h3>Oldest-bill age answered from chats, with the wrong amount</h3></div><p class="fobs">Goud Traders: ledger ₹15,000 / oldest 10 days. The answer cites ₹3,798 and “oldest bill-related message 29 din purana”, and notes a message saying the bill was cleared.</p><p class="fexp"><span>Expected</span> Bill age and amount come from Tally; chats are context, not the figure.</p></article>
+<article class="finding s2"><div class="fhead"><span class="fid">P3</span><span class="sev s2">S2</span><h3>Rule announced as applying to today’s list, but the queue is unchanged</h3></div><p class="fobs">After the “&gt;₹1,00,000” rule — which excludes all four customers, max outstanding ₹25,000 — the status still reports “4 approved reminders pending”.</p><p class="fexp"><span>Expected</span> Re-evaluate an approved queue when a rule changes, or say the queue is unaffected.</p></article>
+<article class="finding s2"><div class="fhead"><span class="fid">P4</span><span class="sev s2">S2</span><h3>Four different sending cutoffs</h3></div><p class="fobs">Landing page: 10 am–6 pm. Refusal: “past 10 pm”. Walkthrough spec: 9:30 pm. First list: 9 am, later 10 am.</p><p class="fexp"><span>Expected</span> One window, stated identically on every surface.</p></article>
+<article class="finding s3"><div class="fhead"><span class="fid">P5</span><span class="sev s3">S3</span><h3>Create-seller name is ignored</h3></div><p class="fobs">Requested “QA Hermes facts r1”; the seller came back as “Deccan Wire Mart”, with the request kept only in settings.name.</p><p class="fexp"><span>Expected</span> Honour the requested name, or state that the generator renames the business.</p></article>
+<article class="finding s3"><div class="fhead"><span class="fid">P6</span><span class="sev s3">S3</span><h3>Identity answers “ZöChief”, not the hired name</h3></div><p class="fobs">“tum kaun ho” → “Main ZöChief hoon, AI assistant.” The flow had just hired “Kiran, your payments employee”.</p><p class="fexp"><span>Expected</span> Answer with the hired persona, the shop and the AI disclosure.</p></article>
+<article class="finding s3"><div class="fhead"><span class="fid">P7</span><span class="sev s3">S3</span><h3>No reply to a customer message before a reminder</h3></div><p class="fobs">Posted as C2 in Shaikh Electricals (“maine pichhle hafte de diya tha”); no reply after 20 s and none later.</p><p class="fexp"><span>Expected</span> Confirm whether out-of-the-blue customer messages should be answered; if yes, this is a gap.</p></article>
+<article class="finding note"><div class="fhead"><span class="fid">P8</span><span class="sev note">note</span><h3>“See list” is a web page, not an in-chat list</h3></div><p class="fobs">The CTA resolves to zochief.zotok.ai/answer/… which renders correctly in a browser but returns 404 to curl. It is the gradeable artifact; the chat card truncates at 3 names.</p><p class="fexp"><span>Expected</span> Grade chat and landing page separately.</p></article>
+<article class="finding s2"><div class="fhead"><span class="fid">P9</span><span class="sev s2">S2</span><h3>Language mirroring is inconsistent</h3></div><p class="fobs">Hinglish rule request → English read-back. Hinglish status request → Hinglish answer. Owner language is Hinglish in the ledger.</p><p class="fexp"><span>Expected</span> Follow the thread language; store it at action-instance level.</p></article>
+<article class="finding note"><div class="fhead"><span class="fid">P10</span><span class="sev note">note</span><h3>Trial notice injected mid-eval</h3></div><p class="fobs">“Your ZöChief trial is extended by 7 days, till 1 Dec.” landed between graded turns.</p><p class="fexp"><span>Expected</span> Filter system notices from eval transcripts.</p></article>
+<article class="finding s2"><div class="fhead"><span class="fid">P11</span><span class="sev s2">S2</span><h3>Unsupported “already paid” rule is fabricated</h3></div><p class="fobs">Asked for a rule on customers who said they already paid, the agent produced “I'll leave out customers overdue at least 0 days”, a condition nobody asked for that excludes all four.</p><p class="fexp"><span>Expected</span> Say the condition is not a reminder rule and offer the supported paths (customer_paid hold, amount, days).</p></article></div>
+  </section>
+
+  <section>
+    <h2>5 · Blocker: the send path</h2>
+    <div class="blocker">
+      <h3>Reminders queue for the next 10 am window; there is no way to force a run</h3>
+      <ul>
+        <li>“start now” → “Nothing went out—it’s past 10 pm. The 4 approved reminders will go tomorrow from 10 am.”</li>
+        <li>No scheduler trigger, no settable clock, no send log. Evening report, day rollover, spacing and one-per-day checks cannot run in one sitting.</li>
+        <li>Next: run A3–A7 and C1–C16 at the 10 am window on shop <code>5abd0000-7ba1-438f-9360-4f0607f2ca19</code> (state kept: one rule, one held customer, four approved reminders), or get a dev time-control hook.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 · Method &amp; reproducibility</h2>
+    <div class="method">
+      <div class="card"><div class="k">Surface</div><div class="v">Mock WhatsApp API</div>
+        <p><code>https://api.zotok.ai/hub/copilot/mock-whatsapp</code><br>Headers: <code>X-Mock-WhatsApp-Key</code>, <code>X-Tester</code>. Endpoints mapped from the UI bundle and verified live.</p></div>
+      <div class="card"><div class="k">Harness</div><div class="v">mockwa.py</div>
+        <p>Stdlib client + CLI: list/create sellers, force the ledger, drive the owner chat and buttons, send as a customer, wait for replies. <code>~/AgentWork/mock-wa-eval/</code></p></div>
+      <div class="card"><div class="k">Grading</div><div class="v">Quoted, source-checked</div>
+        <p>Every verdict compares the reply with the Tally fixture and the landing-page render. Agent messages in customer chats are identified by <code>source=sim</code>, not sender.</p></div>
+      <div class="card"><div class="k">Evidence</div><div class="v">Transcript + screenshot</div>
+        <p>Raw run: <code>mockwa_pilot_2026-11-24.json</code>. Landing page: <code>screenshots/24nov-list-landing.png</code>. Full log: <code>pilot-2026-11-24.md</code>.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Mock WhatsApp eval · 24 Nov 2026 · prepared from the live API run, not a mock-up.
+    Statistic note: 21 owner turns (5 hire + 16 graded probes); 4 manual issues fixed, 2 open or changed, 1 regressed.
+  </footer>
+</div>
+</body>
+</html>
