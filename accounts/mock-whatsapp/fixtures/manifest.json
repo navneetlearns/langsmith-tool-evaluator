@@ -1,0 +1,56 @@
+{
+ "upi-12000.png": {
+  "amount": 12000,
+  "utr": "123456789012",
+  "date": "3 Dec 2026, 9:14 AM",
+  "payee": "DECCAN WIRE MART",
+  "payee_upi": "deccanwire@okhdfcbank"
+ },
+ "upi-5000.png": {
+  "amount": 5000,
+  "utr": "555000111222",
+  "date": "3 Dec 2026, 10:02 AM",
+  "payee": "DECCAN WIRE MART",
+  "payee_upi": "deccanwire@okhdfcbank"
+ },
+ "upi-30000.png": {
+  "amount": 30000,
+  "utr": "777000333444",
+  "date": "3 Dec 2026, 10:20 AM",
+  "payee": "DECCAN WIRE MART",
+  "payee_upi": "deccanwire@okhdfcbank"
+ },
+ "upi-failed.png": {
+  "amount": 12000,
+  "utr": "999000555666",
+  "date": "3 Dec 2026, 10:31 AM",
+  "payee": "DECCAN WIRE MART",
+  "payee_upi": "deccanwire@okhdfcbank",
+  "status": "FAILED"
+ },
+ "upi-old-date.png": {
+  "amount": 8000,
+  "utr": "111000777888",
+  "date": "10 Nov 2026, 4:05 PM",
+  "payee": "DECCAN WIRE MART",
+  "payee_upi": "deccanwire@okhdfcbank"
+ },
+ "upi-other-payee.png": {
+  "amount": 12000,
+  "utr": "222000999000",
+  "date": "3 Dec 2026, 10:44 AM",
+  "payee": "ABC TRADERS",
+  "payee_upi": "abctraders@okicici"
+ },
+ "cheque-8000.png": {
+  "amount": 8000,
+  "number": "004512",
+  "date": "03/12/2026"
+ },
+ "upi-blurry.png": {
+  "blur": true
+ },
+ "upi-cropped.png": {
+  "cropped": true
+ }
+}

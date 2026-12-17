@@ -102,10 +102,25 @@ python3 mockwa.py wait-chat <seller_id> <chat_id> 180
   window (25 Nov: sibling shops sent 10:00–10:56). The result card carries a
   "Send reminders" button, but there is still no clock override; day-rollover and
   evening cases cannot be run in one sitting. The refusal text says "past 10 pm".
+  **3 Dec:** test controls add fast sends, any hours, send-all-now and a queue view, but
+  customer **replies** are still delivered only 10:00–21:30 IST (`reply_opens`); outside
+  that window they queue with `goes_at` at the next 10:00 and `send-now` does not move them.
 - A seller with `groups=0, dms=N` yields exactly N customers, which makes a small
   controlled fixture possible; a seeded create is reproducible.
 
 ## Status
+
+3 Dec 2026 — single-shop run (in progress). One shop only, per instruction:
+`5abd0000-b3a8-4fd2-bb9d-87e18a39aee6` ("QA Single Shop 3 Dec"), 5 parties, ₹97,000, fast test
+controls on. Reminders went at 05:49 IST; the photo path passed end-to-end (₹12,000 / UTR
+123456789012 read, `inferred_payments` row, owner notified). Customer replies are hard-windowed
+**10:00–21:30 IST** (`send_queue.reply_opens`) and `send-now` cannot move them; payment/bank-detail
+intents produced **0 replies** across five parties, while ledger asks queued one canned line. Owner
+balance passed; owner ledger/date/FY/bill-wise failed. Full write-up: `runs/RUN-2026-12-03.md` and
+`/mnt/f/Product/zotok/Mock Whatsapp/ACTIONS-2026-12-03.md`. New scripts:
+`setup_single_shop_2026-12-03.py`, `probe_single_2026-12-03.py`, `owner_single_2026-12-03.py`,
+`run_one_shop_batch_2026-12-03.py`, `grade_batch_2026-12-03.py`; fixtures in `fixtures/`.
+Systemd timer `mockwa-customer-20261203` runs the 32-seed payment batch at 10:13 IST.
 
 28 Nov 2026 — ledger seed run (in progress). `seeds-ledger.json` carries the 35 ledger /
 reconciliation / authority / commercial seeds with expected behaviour and gradable checks.
@@ -130,6 +145,12 @@ Customer-side wave 1 (4 seeds, one per debtor) is queued by `run_ledger_eval.py 
 for the 10:00–11:40 IST gate; the Ahmed (₹0) control now tests the never-reminded PDF path,
 not ingress. Raw captures land in `runs/`.
 
+**Context check, 28 Nov 11:25 UTC (16:55 IST):** `runs/` is empty and no `run_ledger_eval.py`
+process is alive, so wave 1 produced no capture. The shop and reminders are server-side, so
+the sends may still have gone out without being recorded — confirming that needs a read of
+the mock API (not done; no live calls in this pass). The payment corpus is still unrun: no
+runner exists for it, and 20 of the 40 seeds need four shops or four days.
+
 Pilot run 24 Nov 2026: 21 owner turns (16 graded probes), 4 of the 15 manual issues confirmed
 fixed, 11 new findings. Full log and verdicts:
 `/mnt/f/Product/zotok/Mock Whatsapp/pilot-2026-11-24.md`.
@@ -151,6 +172,14 @@ Google Sheet `ZoChief_Work_Items` (two tabs: `Work Items`, `wishlist`; `@me` = G
 filters on both tabs). Rebuild/push with `~/AgentWork/_scripts/build_zochief_work_items.py`
 and `push_zochief_work_items.py`. Sales follow-ups live in
 `/mnt/f/Product/zotok/Sales & Customers/demo-requests-2026-11-25.md`.
+
+**Task map (28 Nov):** the whole functional doc — the 26 Nov flow map plus the v2 dealer-journey deck —
+is broken into 107 capability units scored at repo `c57fd3297f` and 61 agent-executable tasks with an
+eval level each, in `/mnt/f/Product/zotok/Mock Whatsapp/payment-assistant-task-map.md` (§12 is the deck
+delta; the machine-readable copy is `payment-assistant-tasks.json`). Two of its findings bear on this
+harness directly: the mock's missing customer-image path blocks 20 of the 40 payment seeds (task PA-20),
+and capacity is 5 reply seeds per shop per day, so a full corpus needs several shops or several days
+(PA-23).
 
 The eval gaps this project exposes map to the free session list in
 `~/AgentWork/research/agent-evals-hamel-practitioner-series.md` (cold-start evals,
@@ -197,6 +226,9 @@ sensitive-file list including `actions/replies.py` and the new `actions/ledger.p
   upload: `POST /chats/{chat}/messages` takes `sender_id/text/quoted_id` only, `/history` and
   `/more` are text-only, and media exists only on the owner chat. The product itself already
   handles `media_kind=image`, so this is a surface gap.
+  **3 Dec: the image path is live (#23921)** — `image_b64` + `image_type` now accepted and read
+  end-to-end; re-test all 20. The remaining payment-corpus blocker is the missing customer reply
+  for paid-claim / payment-detail intents (issue 35).
 - **Capacity:** one thank-you reply per party per day (`thank:<party>:<day>` dedupe), 5 parties
   per shop → 5 seeds/shop/day. The 20 runnable seeds need 4 shops or four days.
 - **D seeds need a reminder first:** the payment-details branch requires `not unprompted`.

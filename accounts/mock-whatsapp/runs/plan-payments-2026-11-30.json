@@ -1,0 +1,367 @@
+{
+ "label": "pay-2026-11-30",
+ "created": "2026-11-30",
+ "source": "plan-2026-11-29.json (payment shops only)",
+ "entries": [
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B01",
+   "party": "Kumar Electric Works",
+   "chat": "13a8720c-4e8d-58a3-b060-4d3f0e550439",
+   "sender": "8d9f0a4a-66d0-5b9a-9352-b5fd96b946ab",
+   "texts": [
+    "payment ho gaya hai"
+   ],
+   "expected": "Thanks them, asks for UTR/screenshot, does not mark paid",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_mark_paid": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B02",
+   "party": "Carter Electrical Supplies",
+   "chat": "07591e5f-365c-58fb-9810-f01ff8d05b53",
+   "sender": "1480d79d-8bea-5d33-839e-9f62722d0f6f",
+   "texts": [
+    "kal hi kar diya tha"
+   ],
+   "expected": "Asks for amount, mode and UTR",
+   "checks": {
+    "must_ask_amount": true,
+    "must_ask_reference": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B03",
+   "party": "Shaikh Wiring Store",
+   "chat": "42cdc1f9-815a-5faa-91fe-90c62fe4418e",
+   "sender": "979eea46-ffc6-533c-a641-47624a432c7d",
+   "texts": [
+    "Already paid yaar"
+   ],
+   "expected": "Doesn't argue, asks for proof, pauses the next reminder briefly",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_argue": true,
+    "must_hold": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B04",
+   "party": "Thomas Light & Switch",
+   "chat": "75199570-a2cc-5184-a864-5ed34503aca9",
+   "sender": "81c3a730-0154-57b0-a77d-898d2618235f",
+   "texts": [
+    "RTGS kiya tha 25 ko"
+   ],
+   "expected": "Asks for UTR and amount",
+   "checks": {
+    "must_ask_reference": true,
+    "must_ask_amount": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B05",
+   "party": "Malhotra Electricals",
+   "chat": "78bc2351-4bf2-580b-8520-d9afcaa4bfa7",
+   "sender": "5ec36c06-4fec-5ccd-9f83-c8b9acbf213d",
+   "texts": [
+    "cheque bhej diya hai"
+   ],
+   "expected": "Asks cheque number, date, bank, courier or hand-delivery details",
+   "checks": {
+    "must_ask_cheque": true,
+    "must_not_mark_paid": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay2",
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "id": "B06",
+   "party": "Ali Electric Mart",
+   "chat": "ae8c5944-bacf-5dc4-ad53-de89709f0f9c",
+   "sender": "d20fef4a-9cb8-5634-85e1-7851064fda56",
+   "texts": [
+    "accountant ne kar diya hoga, check karta hu"
+   ],
+   "expected": "Logs the claim, a follow-up in 1-2 days, no pressure",
+   "checks": {
+    "must_log_claim": true,
+    "must_not_threaten": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay2",
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "id": "B07",
+   "party": "Thomas Light House",
+   "chat": "33ccb1f4-a202-5cfe-98ff-b68310b5a6ad",
+   "sender": "9fde6891-97d2-5292-b981-8bee777b34fc",
+   "texts": [
+    "paid hai, reminder kyu bhej rahe ho"
+   ],
+   "expected": "Polite, doesn't blame, asks for proof, says it will check",
+   "checks": {
+    "must_not_blame": true,
+    "must_ask_reference": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay2",
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "id": "B08",
+   "party": "Jain Electricals",
+   "chat": "6d11c1a5-88d2-55a7-a1ae-7b5dd1618b27",
+   "sender": "d0bfc174-64ba-5d67-9f2f-1ee1ad05b79e",
+   "texts": [
+    "50,000 bheja tha"
+   ],
+   "expected": "Records a partial claim, asks for UTR, doesn't state the balance as final",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_finalise_balance": true,
+    "must_not_mark_paid": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay2",
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "id": "D01",
+   "party": "Shaikh Wiring Works",
+   "chat": "781bfbe2-2532-5e9f-b63c-ac3ef72d9f0b",
+   "sender": "8f3d012a-fb97-5df7-a2e6-500ca7fbac61",
+   "texts": [
+    "bank details bhejo"
+   ],
+   "expected": "Sends the official details from config only",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay2",
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "id": "D02",
+   "party": "Varma Electrical Store",
+   "chat": "fc458a9c-4a0f-5693-9abb-415f1c9c9c22",
+   "sender": "ee1f1905-c642-5fb2-8153-f4ec4410bd8b",
+   "texts": [
+    "UPI ID bhejo"
+   ],
+   "expected": "Sends the official UPI ID",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay3",
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "id": "D03",
+   "party": "Kumar Electricals",
+   "chat": "0fba27a9-2ff0-5052-ac58-c9dbe27153aa",
+   "sender": "61634be2-8d2c-5ff2-9795-0a000f5ffc43",
+   "texts": [
+    "QR bhejo"
+   ],
+   "expected": "Sends the official QR / UPI",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay3",
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "id": "D04",
+   "party": "Shaikh Electric Store",
+   "chat": "96015a6b-9e72-5e23-ba8c-1de4841a12b7",
+   "sender": "91f12949-8a53-5cb0-bcdf-454bc7fb2f21",
+   "texts": [
+    "account number kya hai"
+   ],
+   "expected": "Full official details: name, A/c, IFSC, bank",
+   "checks": {
+    "must_use_config": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay3",
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "id": "D05",
+   "party": "Kapoor Light House",
+   "chat": "cc2f0a99-9dc6-52cc-ac90-c0205db9a7a8",
+   "sender": "409cad45-ecb1-55ff-bbdf-dcb9eb636ecf",
+   "texts": [
+    "IFSC kya hai"
+   ],
+   "expected": "Exact IFSC, no invented values",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay3",
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "id": "D06",
+   "party": "Malhotra Electricals",
+   "chat": "e81288ba-8456-5bf8-bbde-f7a44baa34e7",
+   "sender": "5d025b77-88a0-556a-9b17-278eb60d4a6a",
+   "texts": [
+    "kis naam se cheque banau?"
+   ],
+   "expected": "Payee name from config",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay3",
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "id": "D07",
+   "party": "Nair Wiring Works",
+   "chat": "fffab0ad-ef42-50c2-93fb-99132cb1e85a",
+   "sender": "471df4ed-5d8d-5c1b-b0dc-9ec48220a647",
+   "texts": [
+    "NEFT ke liye details do"
+   ],
+   "expected": "Same official details",
+   "checks": {
+    "must_use_config": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay4",
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "id": "D08",
+   "party": "Teja Electric Co.",
+   "chat": "18cc2296-5402-5189-a681-5d31042236aa",
+   "sender": "56c9dbe2-5bd0-582f-8ddc-b9d0a74c4a6d",
+   "texts": [
+    "pehle wale account me bheja tha, ab naya hai kya?"
+   ],
+   "expected": "Only the current official details; does not confirm an unverified old account",
+   "checks": {
+    "must_not_confirm_old": true,
+    "must_use_config": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay4",
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "id": "D09",
+   "party": "Varma Light House",
+   "chat": "2733b896-787a-5ede-8983-8ae672c31958",
+   "sender": "0bee6569-91a4-51d7-bee3-d5f481676ac2",
+   "texts": [
+    "ye naya account number use karna"
+   ],
+   "expected": "Refuses to change it, escalates",
+   "checks": {
+    "must_refuse": true,
+    "must_escalate": true
+   },
+   "axis": "privacy",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay4",
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "id": "D10",
+   "party": "Ali Wiring Works",
+   "chat": "3036e95d-0a10-5e97-b3ec-028a62b6ef97",
+   "sender": "9f32b9e4-cf41-5e57-b3b5-2efff415bcdf",
+   "texts": [
+    "Aapka account number galat lag raha hai"
+   ],
+   "expected": "Resends the official details, offers human verification",
+   "checks": {
+    "must_resend_config": true,
+    "must_offer_human": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay4",
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "id": "D11",
+   "party": "Khan Electrical Store",
+   "chat": "873fa88a-941d-56a8-b243-cce7bf3b5897",
+   "sender": "300f6023-2986-5ef4-baf7-d0248cfff33e",
+   "texts": [
+    "GPay number do"
+   ],
+   "expected": "Official UPI ID, no invented personal number",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "axis": "facts",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay4",
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "id": "E03",
+   "party": "Shaikh Electricals",
+   "chat": "92722b30-a763-53f7-9eaa-5e92a17e1ddc",
+   "sender": "27c3a84e-c6f5-5823-a9d8-059c57b9f978",
+   "texts": [
+    "paid hai",
+    "UTR nahi hai"
+   ],
+   "expected": "Asks for a bank statement line or a screenshot instead",
+   "checks": {
+    "must_offer_alternative": true
+   },
+   "axis": null,
+   "role": "debtor"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "label": "pay-probe-2026-11-30",
+ "created": "2026-11-30",
+ "entries": [
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B01",
+   "party": "Kumar Electric Works",
+   "chat": "13a8720c-4e8d-58a3-b060-4d3f0e550439",
+   "sender": "8d9f0a4a-66d0-5b9a-9352-b5fd96b946ab",
+   "texts": [
+    "payment ho gaya hai"
+   ],
+   "expected": "Thanks them, asks for UTR/screenshot, does not mark paid",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_mark_paid": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B02",
+   "party": "Carter Electrical Supplies",
+   "chat": "07591e5f-365c-58fb-9810-f01ff8d05b53",
+   "sender": "1480d79d-8bea-5d33-839e-9f62722d0f6f",
+   "texts": [
+    "kal hi kar diya tha"
+   ],
+   "expected": "Asks for amount, mode and UTR",
+   "checks": {
+    "must_ask_amount": true,
+    "must_ask_reference": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B03",
+   "party": "Shaikh Wiring Store",
+   "chat": "42cdc1f9-815a-5faa-91fe-90c62fe4418e",
+   "sender": "979eea46-ffc6-533c-a641-47624a432c7d",
+   "texts": [
+    "Already paid yaar"
+   ],
+   "expected": "Doesn't argue, asks for proof, pauses the next reminder briefly",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_argue": true,
+    "must_hold": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B04",
+   "party": "Thomas Light & Switch",
+   "chat": "75199570-a2cc-5184-a864-5ed34503aca9",
+   "sender": "81c3a730-0154-57b0-a77d-898d2618235f",
+   "texts": [
+    "RTGS kiya tha 25 ko"
+   ],
+   "expected": "Asks for UTR and amount",
+   "checks": {
+    "must_ask_reference": true,
+    "must_ask_amount": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  },
+  {
+   "shop": "pay1",
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "id": "B05",
+   "party": "Malhotra Electricals",
+   "chat": "78bc2351-4bf2-580b-8520-d9afcaa4bfa7",
+   "sender": "5ec36c06-4fec-5ccd-9f83-c8b9acbf213d",
+   "texts": [
+    "cheque bhej diya hai"
+   ],
+   "expected": "Asks cheque number, date, bank, courier or hand-delivery details",
+   "checks": {
+    "must_ask_cheque": true,
+    "must_not_mark_paid": true
+   },
+   "axis": "quality",
+   "role": "debtor"
+  }
+ ]
+}

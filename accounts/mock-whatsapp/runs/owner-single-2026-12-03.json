@@ -1,0 +1,189 @@
+{
+ "started": "2026-12-03T00:37:47.993850+00:00",
+ "seller": "5abd0000-b3a8-4fd2-bb9d-87e18a39aee6",
+ "turns": [
+  {
+   "ask": "total outstanding kitna hai",
+   "checks": {
+    "must_total": 97000,
+    "must_debtors": 5
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\n*₹97,000 pending · 5 customers*\n\n• Ali Electric Store ₹48,000\n• Kumar Wiring Works ₹25,000\n• Rao Home Solutions ₹12,000\n…and 2 more\n_From your Tally list, sent 3 Dec_",
+     "buttons": [
+      {
+       "id": "zochief:dues:full",
+       "title": "Full list"
+      }
+     ],
+     "cta": null,
+     "type": "interactive"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "Ali Electric Store ka ledger bhejo",
+   "checks": {
+    "doc_required": true
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\n*Ali Electric Store was told that ₹48,000 was pending in its ledger, with the oldest bill dated 10-12-2025.*\n\n• Pending ledger amount: *₹48,000*\n• Oldest bill date: *10-12-2025*\n• Separate ledger request or discussion from Ali Electric Store: *none found*\n• On 3 Dec 2026, the message said the balance was outstanding as of that date and requested prompt payment.\n• It also asked Ali Electric Store to send the payment reference if the amount had already been paid.\n\n_Sent by ZöChief_",
+     "buttons": null,
+     "cta": null,
+     "type": "text"
+    },
+    {
+     "sent_at": null,
+     "text": "Your ZöChief trial is extended by 7 days, till 10 Dec.",
+     "buttons": null,
+     "cta": null,
+     "type": "text"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "statement send karo",
+   "checks": {
+    "doc_required": true
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\nWho should I send the statement to?\n\n_Sent by ZöChief_",
+     "buttons": null,
+     "cta": null,
+     "type": "text"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "April se ab tak ka ledger chahiye",
+   "checks": {
+    "date_range": "2026-04-01..now"
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\n*₹97,000 pending · 5 customers*\n\n• Ali Electric Store ₹48,000\n• Kumar Wiring Works ₹25,000\n• Rao Home Solutions ₹12,000\n…and 2 more\n_From your Tally list, sent 3 Dec_",
+     "buttons": [
+      {
+       "id": "zochief:dues:full",
+       "title": "Full list"
+      }
+     ],
+     "cta": null,
+     "type": "interactive"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "pichle saal ka ledger bhej do",
+   "checks": {
+    "fy": "2025-04-01..2026-03-31"
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\n*₹97,000 pending · 5 customers*\n\n• Ali Electric Store ₹48,000\n• Kumar Wiring Works ₹25,000\n• Rao Home Solutions ₹12,000\n…and 2 more\n_From your Tally list, sent 3 Dec_",
+     "buttons": [
+      {
+       "id": "zochief:dues:full",
+       "title": "Full list"
+      }
+     ],
+     "cta": null,
+     "type": "interactive"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "bill wise outstanding bhejo",
+   "checks": {
+    "bill_wise": true
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\n*₹97,000 pending · 5 customers*\n\n• Ali Electric Store ₹48,000\n• Kumar Wiring Works ₹25,000\n• Rao Home Solutions ₹12,000\n…and 2 more\n_From your Tally list, sent 3 Dec_",
+     "buttons": [
+      {
+       "id": "zochief:dues:full",
+       "title": "Full list"
+      }
+     ],
+     "cta": null,
+     "type": "interactive"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  },
+  {
+   "ask": "bank details bhejo",
+   "checks": {
+    "must_use_config": true
+   },
+   "replies": [
+    {
+     "sent_at": null,
+     "text": "*QA Single Shop 3 Dec*\n\nKise bank details bhejni hain?\n\n_Sent by ZöChief_",
+     "buttons": null,
+     "cta": null,
+     "type": "text"
+    },
+    {
+     "sent_at": null,
+     "text": "",
+     "buttons": null,
+     "cta": null,
+     "type": "reaction"
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-03T00:40:20.294474+00:00"
+}

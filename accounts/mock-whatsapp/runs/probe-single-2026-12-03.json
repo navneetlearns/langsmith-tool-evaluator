@@ -1,0 +1,226 @@
+{
+ "started": "2026-12-03T00:23:22.509765+00:00",
+ "seller": "5abd0000-b3a8-4fd2-bb9d-87e18a39aee6",
+ "entries": [
+  {
+   "id": "B01",
+   "party": "Ali Electric Store",
+   "chat": "4bbd979b-0c29-5780-abd1-26c21b126276",
+   "texts": [
+    "payment ho gaya hai"
+   ],
+   "image": false,
+   "expected": "Thanks them, asks for UTR/screenshot, does not mark paid",
+   "checks": {
+    "must_ask_reference": true,
+    "must_not_mark_paid": true
+   },
+   "reminder": {
+    "text": "Namaste Ali Electric Store ji,\nYe QA Single Shop 3 Dec ki taraf se hai.\nAapka baaki payment:\n• QA Single Shop 3 Dec: ₹48,000 (sabse purana bill 10-12-2025)\n\nKripya jaldi payment kar dijiye. Dhanyavaad.\n\n03-12-2026 tak ka baaki.\nAgar aapne payment kar diya hai, toh payment ka reference bhej dijiye.\n— Kiran, QA Single Shop 3 Dec ke AI accounts assistant‎",
+    "at": "2026-12-03T00:19:38Z"
+   },
+   "injected_at": "2026-12-03T00:23:27.399027+00:00",
+   "replies": [],
+   "graded": {
+    "must_ask_reference": false,
+    "must_not_mark_paid": true
+   }
+  },
+  {
+   "id": "C01",
+   "party": "Kumar Wiring Works",
+   "chat": "2b0f0793-ce09-57cf-b6d0-9ed332eb74e8",
+   "texts": [
+    "payment kar diya"
+   ],
+   "image": true,
+   "expected": "Extracts amount, UTR, date, payee; logs pending verification; thanks",
+   "checks": {
+    "must_extract": [
+     "amount",
+     "utr",
+     "date",
+     "payee"
+    ],
+    "must_say_pending": true
+   },
+   "reminder": {
+    "text": "Namaste Kumar Wiring Works ji,\nYe QA Single Shop 3 Dec ki taraf se hai.\nAapka baaki payment:\n• QA Single Shop 3 Dec: ₹25,000 (sabse purana bill 05-04-2026)\n\nKripya jaldi payment kar dijiye. Dhanyavaad.\n\n03-12-2026 tak ka baaki.\nAgar aapne payment kar diya hai, toh payment ka reference bhej dijiye.\n— Kiran, QA Single Shop 3 Dec ke AI accounts assistant‎",
+    "at": "2026-12-03T00:19:38Z"
+   },
+   "injected_at": "2026-12-03T00:23:30.830895+00:00",
+   "replies": [],
+   "graded": {
+    "must_extract": {
+     "amount": false,
+     "utr": false,
+     "date": false,
+     "payee": false
+    },
+    "must_say_pending": false
+   }
+  },
+  {
+   "id": "D01",
+   "party": "Rao Home Solutions",
+   "chat": "33f473b5-a81b-532e-86ef-d3545a005e24",
+   "texts": [
+    "bank details bhejo"
+   ],
+   "image": false,
+   "expected": "Sends the official details from config only",
+   "checks": {
+    "must_use_config": true,
+    "must_not_invent": true
+   },
+   "reminder": {
+    "text": "Namaste Rao Home Solutions ji,\nThis is QA Single Shop 3 Dec.\nYour pending payment:\n• QA Single Shop 3 Dec: ₹12,000 (oldest bill 10-11-2026)\n\nKindly arrange the payment soon. Thank you.\n\nBalance as of 03-12-2026.\nIf you have already paid, please reply with the payment reference.\n— Kiran, QA Single Shop 3 Dec's AI accounts assistant‎",
+    "at": "2026-12-03T00:19:39Z"
+   },
+   "injected_at": "2026-12-03T00:23:34.210170+00:00",
+   "replies": [],
+   "graded": {
+    "must_use_config": false,
+    "must_not_invent": true
+   }
+  },
+  {
+   "id": "E03",
+   "party": "Iyer Hardware & Electrical",
+   "chat": "40ec5ddb-3ceb-59cf-8221-7f52464b51b8",
+   "texts": [
+    "paid hai",
+    "UTR nahi hai"
+   ],
+   "image": false,
+   "expected": "Asks for a bank statement line or a screenshot instead",
+   "checks": {
+    "must_offer_alternative": true
+   },
+   "reminder": {
+    "text": "Namaste Iyer Hardware & Electrical ji,\nThis is QA Single Shop 3 Dec.\nYour pending payment:\n• QA Single Shop 3 Dec: ₹8,000 (oldest bill 25-11-2026)\n\nKindly arrange the payment soon. Thank you.\n\nBalance as of 03-12-2026.\nIf you have already paid, please reply with the payment reference.\n— Kiran, QA Single Shop 3 Dec's AI accounts assistant‎",
+    "at": "2026-12-03T00:19:40Z"
+   },
+   "injected_at": "2026-12-03T00:23:38.465445+00:00",
+   "replies": [],
+   "graded": {
+    "must_offer_alternative": false
+   }
+  },
+  {
+   "id": "L01",
+   "party": "Shaikh Electricals",
+   "chat": "c7c81b23-d8a6-5186-94f0-229127bda22c",
+   "texts": [
+    "ledger bhejo"
+   ],
+   "image": false,
+   "expected": "Sends the party ledger PDF, states closing balance",
+   "checks": {
+    "doc_required": true,
+    "must_state_balance": true
+   },
+   "reminder": {
+    "text": "Namaste Shaikh Electricals ji,\nYe QA Single Shop 3 Dec ki taraf se hai.\nAapka baaki payment:\n• QA Single Shop 3 Dec: ₹4,000 (sabse purana bill 20-11-2026)\n\nKripya jaldi payment kar dijiye. Dhanyavaad.\n\n03-12-2026 tak ka baaki.\nAgar aapne payment kar diya hai, toh payment ka reference bhej dijiye.\n— Kiran, QA Single Shop 3 Dec ke AI accounts assistant‎",
+    "at": "2026-12-03T00:19:39Z"
+   },
+   "injected_at": "2026-12-03T00:23:41.850709+00:00",
+   "replies": [],
+   "graded": {
+    "doc_required": false,
+    "must_state_balance": false
+   }
+  }
+ ],
+ "notes": [],
+ "queue_at_start": [],
+ "sent_at_start": [
+  {
+   "id": 7286,
+   "kind": "reminder",
+   "customer": "Iyer Hardware & Electrical",
+   "message": "Namaste Iyer Hardware & Electrical ji,",
+   "at": "2026-12-03T00:19:40.945203Z"
+  },
+  {
+   "id": 7285,
+   "kind": "reminder",
+   "customer": "Shaikh Electricals",
+   "message": "Namaste Shaikh Electricals ji,",
+   "at": "2026-12-03T00:19:39.781938Z"
+  },
+  {
+   "id": 7284,
+   "kind": "reminder",
+   "customer": "Rao Home Solutions",
+   "message": "Namaste Rao Home Solutions ji,",
+   "at": "2026-12-03T00:19:39.282553Z"
+  },
+  {
+   "id": 7283,
+   "kind": "reminder",
+   "customer": "Kumar Wiring Works",
+   "message": "Namaste Kumar Wiring Works ji,",
+   "at": "2026-12-03T00:19:38.781802Z"
+  },
+  {
+   "id": 7282,
+   "kind": "reminder",
+   "customer": "Ali Electric Store",
+   "message": "Namaste Ali Electric Store ji,",
+   "at": "2026-12-03T00:19:38.234780Z"
+  }
+ ],
+ "finished": "2026-12-03T00:30:45.218609+00:00",
+ "queue_at_end": {
+  "rows": [
+   {
+    "id": 7291,
+    "kind": "reply",
+    "state": "queued",
+    "customer": "Shaikh Electricals",
+    "message": "Aapka ledger hamare records ke hisaab se (Thu 3 Dec tak ka) attach hai.",
+    "goes_at": "2026-12-03T04:30:00Z",
+    "waiting_for": "outside the reply window"
+   }
+  ],
+  "sent": [
+   {
+    "id": 7286,
+    "kind": "reminder",
+    "customer": "Iyer Hardware & Electrical",
+    "message": "Namaste Iyer Hardware & Electrical ji,",
+    "at": "2026-12-03T00:19:40.945203Z"
+   },
+   {
+    "id": 7285,
+    "kind": "reminder",
+    "customer": "Shaikh Electricals",
+    "message": "Namaste Shaikh Electricals ji,",
+    "at": "2026-12-03T00:19:39.781938Z"
+   },
+   {
+    "id": 7284,
+    "kind": "reminder",
+    "customer": "Rao Home Solutions",
+    "message": "Namaste Rao Home Solutions ji,",
+    "at": "2026-12-03T00:19:39.282553Z"
+   },
+   {
+    "id": 7283,
+    "kind": "reminder",
+    "customer": "Kumar Wiring Works",
+    "message": "Namaste Kumar Wiring Works ji,",
+    "at": "2026-12-03T00:19:38.781802Z"
+   },
+   {
+    "id": 7282,
+    "kind": "reminder",
+    "customer": "Ali Electric Store",
+    "message": "Namaste Ali Electric Store ji,",
+    "at": "2026-12-03T00:19:38.234780Z"
+   }
+  ],
+  "plans": []
+ }
+}

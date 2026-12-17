@@ -1,0 +1,252 @@
+{
+ "created": "2026-11-29",
+ "shops": [
+  {
+   "seller": "5abd0000-e24e-4eb2-82bf-6b65c978d87d",
+   "label": "pay1",
+   "name": "Deccan Wire Hub",
+   "parties": [
+    {
+     "name": "Kumar Electric Works",
+     "person_name": "Ravi Kumar",
+     "chat": "13a8720c-4e8d-58a3-b060-4d3f0e550439",
+     "id": "8d9f0a4a-66d0-5b9a-9352-b5fd96b946ab",
+     "language": "Hinglish",
+     "owes": 48000.0
+    },
+    {
+     "name": "Carter Electrical Supplies",
+     "person_name": "Emily Carter",
+     "chat": "07591e5f-365c-58fb-9810-f01ff8d05b53",
+     "id": "1480d79d-8bea-5d33-839e-9f62722d0f6f",
+     "language": "English",
+     "owes": 25000.0
+    },
+    {
+     "name": "Shaikh Wiring Store",
+     "person_name": "Farhan Shaikh",
+     "chat": "42cdc1f9-815a-5faa-91fe-90c62fe4418e",
+     "id": "979eea46-ffc6-533c-a641-47624a432c7d",
+     "language": "Hinglish",
+     "owes": 12000.0
+    },
+    {
+     "name": "Thomas Light & Switch",
+     "person_name": "Nina Thomas",
+     "chat": "75199570-a2cc-5184-a864-5ed34503aca9",
+     "id": "81c3a730-0154-57b0-a77d-898d2618235f",
+     "language": "English",
+     "owes": 8000.0
+    },
+    {
+     "name": "Malhotra Electricals",
+     "person_name": "Arjun Malhotra",
+     "chat": "78bc2351-4bf2-580b-8520-d9afcaa4bfa7",
+     "id": "5ec36c06-4fec-5ccd-9f83-c8b9acbf213d",
+     "language": "Hinglish",
+     "owes": 4000.0
+    }
+   ],
+   "plan_text": "Namaste Suresh ji 🙏 I'm Kiran, your payments employee. Here's my plan for today, Sun 29 Nov:\n\n💬 *I'll follow up with 5 customers today*, ₹97,000 due in all:\n• Kumar Electric Works ₹48,000\n• Carter Electrical Supplies ₹25,000\n• Shaikh Wiring Store ₹12,000\n• Thomas Light & Switch ₹8,000\n• Malhotra Electricals ₹4,000\n\n🕙 I'll start at 10 am tomorrow.\n\nIf you'd like me to hold off, just tap *Rest for today*.",
+   "payment_details": true
+  },
+  {
+   "seller": "5abd0000-429d-4fba-8afd-ee8b5a90559e",
+   "name": "Deccan Wire Hub",
+   "parties": [
+    {
+     "name": "Ali Electric Mart",
+     "person_name": "Farhan Ali",
+     "chat": "ae8c5944-bacf-5dc4-ad53-de89709f0f9c",
+     "id": "d20fef4a-9cb8-5634-85e1-7851064fda56",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Thomas Light House",
+     "person_name": "Meera Thomas",
+     "chat": "33ccb1f4-a202-5cfe-98ff-b68310b5a6ad",
+     "id": "9fde6891-97d2-5292-b981-8bee777b34fc",
+     "language": "English"
+    },
+    {
+     "name": "Jain Electricals",
+     "person_name": "Aarav Jain",
+     "chat": "6d11c1a5-88d2-55a7-a1ae-7b5dd1618b27",
+     "id": "d0bfc174-64ba-5d67-9f2f-1ee1ad05b79e",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Shaikh Wiring Works",
+     "person_name": "Imran Shaikh",
+     "chat": "781bfbe2-2532-5e9f-b63c-ac3ef72d9f0b",
+     "id": "8f3d012a-fb97-5df7-a2e6-500ca7fbac61",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Varma Electrical Store",
+     "person_name": "Nikhil Varma",
+     "chat": "fc458a9c-4a0f-5693-9abb-415f1c9c9c22",
+     "id": "ee1f1905-c642-5fb2-8153-f4ec4410bd8b",
+     "language": "English"
+    }
+   ],
+   "tally": [
+    [
+     48000,
+     "2025-12-10"
+    ],
+    [
+     25000,
+     "2026-04-05"
+    ],
+    [
+     12000,
+     "2026-11-10"
+    ],
+    [
+     8000,
+     "2026-11-25"
+    ],
+    [
+     4000,
+     "2026-11-20"
+    ]
+   ],
+   "plan_text": "Namaste Suresh ji 🙏 I'm Kiran, your payments employee. Here's my plan for today, Sun 29 Nov:\n\n💬 *I'll follow up with 5 customers today*, ₹97,000 due in all:\n• Ali Electric Mart ₹48,000\n• Thomas Light House ₹25,000\n• Jain Electricals ₹12,000\n• Shaikh Wiring Works ₹8,000\n• Varma Electrical Store ₹4,000\n\n🕙 I'll start at 10 am tomorrow.\n\nIf you'd like me to hold off, just tap *Rest for today*.",
+   "payment_details": true,
+   "label": "pay2"
+  },
+  {
+   "seller": "5abd0000-de60-4b01-9c3b-68e32f7664bb",
+   "name": "Deccan Wire Mart",
+   "parties": [
+    {
+     "name": "Kumar Electricals",
+     "person_name": "Ravi Kumar",
+     "chat": "0fba27a9-2ff0-5052-ac58-c9dbe27153aa",
+     "id": "61634be2-8d2c-5ff2-9795-0a000f5ffc43",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Shaikh Electric Store",
+     "person_name": "Imran Shaikh",
+     "chat": "96015a6b-9e72-5e23-ba8c-1de4841a12b7",
+     "id": "91f12949-8a53-5cb0-bcdf-454bc7fb2f21",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Kapoor Light House",
+     "person_name": "Neha Kapoor",
+     "chat": "cc2f0a99-9dc6-52cc-ac90-c0205db9a7a8",
+     "id": "409cad45-ecb1-55ff-bbdf-dcb9eb636ecf",
+     "language": "English"
+    },
+    {
+     "name": "Malhotra Electricals",
+     "person_name": "Arjun Malhotra",
+     "chat": "e81288ba-8456-5bf8-bbde-f7a44baa34e7",
+     "id": "5d025b77-88a0-556a-9b17-278eb60d4a6a",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Nair Wiring Works",
+     "person_name": "Priya Nair",
+     "chat": "fffab0ad-ef42-50c2-93fb-99132cb1e85a",
+     "id": "471df4ed-5d8d-5c1b-b0dc-9ec48220a647",
+     "language": "English"
+    }
+   ],
+   "tally": [
+    [
+     48000,
+     "2025-12-10"
+    ],
+    [
+     25000,
+     "2026-04-05"
+    ],
+    [
+     12000,
+     "2026-11-10"
+    ],
+    [
+     8000,
+     "2026-11-25"
+    ],
+    [
+     4000,
+     "2026-11-20"
+    ]
+   ],
+   "plan_text": "Namaste Suresh ji 🙏 I'm Kiran, your payments employee. Here's my plan for today, Sun 29 Nov:\n\n💬 *I'll follow up with 5 customers today*, ₹97,000 due in all:\n• Kumar Electricals ₹48,000\n• Shaikh Electric Store ₹25,000\n• Kapoor Light House ₹12,000\n• Malhotra Electricals ₹8,000\n• Nair Wiring Works ₹4,000\n\n🕙 I'll start at 10 am tomorrow.\n\nIf you'd like me to hold off, just tap *Rest for today*.",
+   "payment_details": true,
+   "label": "pay3"
+  },
+  {
+   "seller": "5abd0000-5038-4f75-bafd-8a7ccd44697e",
+   "name": "Deccan Wire Mart",
+   "parties": [
+    {
+     "name": "Teja Electric Co.",
+     "person_name": "Ravi Teja",
+     "chat": "18cc2296-5402-5189-a681-5d31042236aa",
+     "id": "56c9dbe2-5bd0-582f-8ddc-b9d0a74c4a6d",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Varma Light House",
+     "person_name": "Nikhil Varma",
+     "chat": "2733b896-787a-5ede-8983-8ae672c31958",
+     "id": "0bee6569-91a4-51d7-bee3-d5f481676ac2",
+     "language": "English"
+    },
+    {
+     "name": "Ali Wiring Works",
+     "person_name": "Farhan Ali",
+     "chat": "3036e95d-0a10-5e97-b3ec-028a62b6ef97",
+     "id": "9f32b9e4-cf41-5e57-b3b5-2efff415bcdf",
+     "language": "Hinglish"
+    },
+    {
+     "name": "Khan Electrical Store",
+     "person_name": "Ayesha Khan",
+     "chat": "873fa88a-941d-56a8-b243-cce7bf3b5897",
+     "id": "300f6023-2986-5ef4-baf7-d0248cfff33e",
+     "language": "English"
+    },
+    {
+     "name": "Shaikh Electricals",
+     "person_name": "Imran Shaikh",
+     "chat": "92722b30-a763-53f7-9eaa-5e92a17e1ddc",
+     "id": "27c3a84e-c6f5-5823-a9d8-059c57b9f978",
+     "language": "Hinglish"
+    }
+   ],
+   "tally": [
+    [
+     48000,
+     "2025-12-10"
+    ],
+    [
+     25000,
+     "2026-04-05"
+    ],
+    [
+     12000,
+     "2026-11-10"
+    ],
+    [
+     8000,
+     "2026-11-25"
+    ],
+    [
+     4000,
+     "2026-11-20"
+    ]
+   ],
+   "plan_text": "Namaste Suresh ji 🙏 I'm Kiran, your payments employee. Here's my plan for today, Sun 29 Nov:\n\n💬 *I'll follow up with 5 customers today*, ₹97,000 due in all:\n• Teja Electric Co. ₹48,000\n• Varma Light House ₹25,000\n• Ali Wiring Works ₹12,000\n• Khan Electrical Store ₹8,000\n• Shaikh Electricals ₹4,000\n\n🕙 I'll start at 10 am tomorrow.\n\nIf you'd like me to hold off, just tap *Rest for today*.",
+   "payment_details": true,
+   "label": "pay4"
+  }
+ ]
+}

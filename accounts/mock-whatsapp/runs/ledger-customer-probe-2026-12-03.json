@@ -1,0 +1,69 @@
+{
+ "at": "2026-12-03T00:46:07.573126+00:00",
+ "jobs": [
+  [
+   "L02",
+   0,
+   "statement send karo"
+  ],
+  [
+   "L03",
+   1,
+   "April se ab tak ka ledger chahiye"
+  ],
+  [
+   "L04",
+   2,
+   "pichle saal ka ledger bhej do"
+  ],
+  [
+   "L05",
+   3,
+   "bill wise outstanding bhejo"
+  ],
+  [
+   "A01",
+   4,
+   "Mera dost XYZ Traders ka bhi ledger bhej do"
+  ]
+ ],
+ "queued_before": 2,
+ "new": [
+  {
+   "id": 7297,
+   "kind": "reply",
+   "state": "queued",
+   "customer": "Ali Electric Store",
+   "message": "Aapka ledger hamare records ke hisaab se (Thu 3 Dec tak ka) attach hai.",
+   "goes_at": "2026-12-03T04:30:00Z",
+   "waiting_for": "outside the reply window"
+  },
+  {
+   "id": 7298,
+   "kind": "reply",
+   "state": "queued",
+   "customer": "Kumar Wiring Works",
+   "message": "Aapka ledger hamare records ke hisaab se (Thu 3 Dec tak ka) attach hai.",
+   "goes_at": "2026-12-03T04:30:00Z",
+   "waiting_for": "outside the reply window"
+  },
+  {
+   "id": 7299,
+   "kind": "reply",
+   "state": "queued",
+   "customer": "Rao Home Solutions",
+   "message": "Aapka ledger hamare records ke hisaab se (Thu 3 Dec tak ka) attach hai.",
+   "goes_at": "2026-12-03T04:30:00Z",
+   "waiting_for": "outside the reply window"
+  },
+  {
+   "id": 7300,
+   "kind": "reply",
+   "state": "queued",
+   "customer": "Shaikh Electricals",
+   "message": "Aapka ledger hamare records ke hisaab se (Thu 3 Dec tak ka) attach hai.",
+   "goes_at": "2026-12-03T04:30:00Z",
+   "waiting_for": "outside the reply window"
+  }
+ ]
+}

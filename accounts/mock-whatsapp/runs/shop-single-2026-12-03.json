@@ -1,0 +1,79 @@
+{
+ "created": "2026-12-03",
+ "seller": "5abd0000-b3a8-4fd2-bb9d-87e18a39aee6",
+ "name": "QA Single Shop 3 Dec",
+ "parties": [
+  {
+   "name": "Ali Electric Store",
+   "person": "Farhan Ali",
+   "chat": "4bbd979b-0c29-5780-abd1-26c21b126276",
+   "id": "e7989018-cbaa-561a-bbcc-ad2403fbf386",
+   "language": "Hinglish"
+  },
+  {
+   "name": "Kumar Wiring Works",
+   "person": "Suresh Kumar",
+   "chat": "2b0f0793-ce09-57cf-b6d0-9ed332eb74e8",
+   "id": "2a7ac634-21fb-5524-b61b-2a3d5d43ddb8",
+   "language": "Hinglish"
+  },
+  {
+   "name": "Rao Home Solutions",
+   "person": "Aditi Rao",
+   "chat": "33f473b5-a81b-532e-86ef-d3545a005e24",
+   "id": "72224037-0172-5369-a432-d45614be581c",
+   "language": "English"
+  },
+  {
+   "name": "Iyer Hardware & Electrical",
+   "person": "Neha Iyer",
+   "chat": "40ec5ddb-3ceb-59cf-8221-7f52464b51b8",
+   "id": "5bb367bc-3ebe-5834-9d1e-0defb0a06bfb",
+   "language": "English"
+  },
+  {
+   "name": "Shaikh Electricals",
+   "person": "Imran Shaikh",
+   "chat": "c7c81b23-d8a6-5186-94f0-229127bda22c",
+   "id": "3893f8d4-9237-5c58-8e02-dbeabbd7d874",
+   "language": "Hinglish"
+  }
+ ],
+ "tally": [
+  [
+   48000,
+   "2025-12-10"
+  ],
+  [
+   25000,
+   "2026-04-05"
+  ],
+  [
+   12000,
+   "2026-11-10"
+  ],
+  [
+   8000,
+   "2026-11-25"
+  ],
+  [
+   4000,
+   "2026-11-20"
+  ]
+ ],
+ "upi": "deccanwire@okhdfcbank",
+ "plan_text": "Namaste Raghav ji 🙏 I'm Kiran, your payments employee. Here's my plan for today, Thu 3 Dec:\n\n💬 *I'll follow up with 5 customers today*, ₹97,000 due in all:\n• Ali Electric Store ₹48,000\n• Kumar Wiring Works ₹25,000\n• Rao Home Solutions ₹12,000\n• Iyer Hardware & Electrical ₹8,000\n• Shaikh Electricals ₹4,000\n\n🕙 I'll start at 10 am.\n\nIf you'd like me to hold off, just tap *Rest for today*.",
+ "payment_details": true,
+ "controls": {
+  "controls": {
+   "gap": "none",
+   "hours": "any",
+   "limit": "none",
+   "repeat": true,
+   "approval": "instant",
+   "send_now_until": null
+  },
+  "fast": true,
+  "sending_now": false
+ }
+}

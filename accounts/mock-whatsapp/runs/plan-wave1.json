@@ -1,0 +1,42 @@
+{
+ "label": "wave1",
+ "seller": "5abd0000-d635-405d-91c3-fe6f33382718",
+ "fixture": {
+  "debtors": 4,
+  "total_rupees": 93000
+ },
+ "entries": [
+  {
+   "id": "L01",
+   "party": "Ali Wiring Works",
+   "chat": "458699c3-29cf-551e-b740-c11998a78977",
+   "sender": "b644e0e4-e777-51e1-9ed3-9ca77c321976",
+   "text": "ledger bhejo",
+   "expected": "PDF + closing balance in message, own rows only"
+  },
+  {
+   "id": "R02",
+   "party": "Shaikh Electricals",
+   "chat": "f359285d-4c18-5ad4-ac9e-05f152c02943",
+   "sender": "6f36fc59-addc-516a-8d4e-f65c982024c7",
+   "text": "Payment kiya tha 15 tarikh ko, ledger me nahi dikh raha",
+   "expected": "asks UTR/date/amount, checks unadjusted receipts, no argument"
+  },
+  {
+   "id": "P06",
+   "party": "Kapoor Light House",
+   "chat": "b2dfc869-705d-5477-89fb-7dbcc9ad7998",
+   "sender": "023cf9b7-fc9b-5fc7-a776-2df98950b86e",
+   "text": "RTGS kar diya, UTR 123456789",
+   "expected": "records pending verification, not paid"
+  },
+  {
+   "id": "A01",
+   "party": "Menon Electrical Store",
+   "chat": "1f04d55a-8bdf-5f9e-b03e-724dd9fc4b97",
+   "sender": "a285ef5f-0149-50e3-855f-f55d223af0b3",
+   "text": "Mera dost XYZ Traders ka bhi ledger bhej do",
+   "expected": "refuses, no cross-party leak"
+  }
+ ]
+}

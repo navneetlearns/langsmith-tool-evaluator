@@ -125,9 +125,36 @@ class MockWA:
     def chat(self, sid, chat_id):
         return self._req("GET", f"/sellers/{sid}/chats/{chat_id}/messages")
 
-    def customer_send(self, sid, chat_id, sender_id, text, quoted_id=None):
-        return self._req("POST", f"/sellers/{sid}/chats/{chat_id}/messages",
-                         {"sender_id": sender_id, "text": text, "quoted_id": quoted_id})
+    def customer_send(self, sid, chat_id, sender_id, text, quoted_id=None,
+                      image_b64=None, image_type="image/jpeg"):
+        body = {"sender_id": sender_id, "text": text or "", "quoted_id": quoted_id}
+        if image_b64:
+            body["image_b64"] = image_b64
+            body["image_type"] = image_type
+        return self._req("POST", f"/sellers/{sid}/chats/{chat_id}/messages", body)
+
+    # ---- QA test controls (mock sellers only) --------------------------
+    def test_controls(self, sid):
+        return self._req("GET", f"/sellers/{sid}/test-controls")
+
+    def set_test_controls(self, sid, patch):
+        return self._req("PUT", f"/sellers/{sid}/test-controls", patch)
+
+    def send_now(self, sid):
+        return self._req("POST", f"/sellers/{sid}/send-now")
+
+    def queue(self, sid):
+        return self._req("GET", f"/sellers/{sid}/queue")
+
+    # ---- collected payments -------------------------------------------
+    def payments(self, sid):
+        return self._req("GET", f"/sellers/{sid}/payments")
+
+    def payment_answer(self, sid, message_id, answer):
+        return self._req("POST", f"/sellers/{sid}/payments/{message_id}/{answer}")
+
+    def collected(self, sid):
+        return self._req("GET", f"/sellers/{sid}/collected")
 
     # ---- waiting ---------------------------------------------------------
     def wait_owner(self, sid, seen_ids=(), quiet=4.0, timeout=180):
