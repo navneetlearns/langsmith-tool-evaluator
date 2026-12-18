@@ -1,7 +1,9 @@
 # HiraFoods × Kiran — admin test-ask eval plan (2026-12-18)
 
-**Status:** Proposed — NOT approved. Nothing runs and no `queries.xlsx` is authored until the §0
-gates are answered and the query set passes the user gate.
+**Status:** EXECUTED v1 (2026-12-18) — user approved the 40-query set; Phase 1 probes ran; v1
+completed 40/40 (0 errors), readout at `accounts/kiran-hirafoods/EVAL_READOUT_v1.md` (31 PASS ·
+5 PARTIAL · 4 FAIL). Deviations from proposal: 40 queries (user dataset) instead of 30; readout +
+JSONL only (no dashboard page). Local commits only — nothing pushed.
 
 ## Goal
 
