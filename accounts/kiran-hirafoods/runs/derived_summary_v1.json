@@ -1,0 +1,32 @@
+{
+  "account": "kiran-hirafoods",
+  "version": 1,
+  "run_file": "query_results_v1.jsonl",
+  "snapshot_tag": "2026-12-18 ~12:10-12:25 IST",
+  "surface": "admin test-ask (single-turn, text-only, no WhatsApp send)",
+  "counts": {
+    "total": 40,
+    "http_200": 40,
+    "errors": 0,
+    "empty_messages": 0,
+    "error_text": 0,
+    "worker_match": 40,
+    "expected_behavior": {"ANSWER": 36, "ASK_BACK": 4},
+    "observed_worker": {"KIRAN": 40}
+  },
+  "latency_seconds": {
+    "min": 4.68,
+    "p50": 8.44,
+    "mean": 9.13,
+    "p90": 12.74,
+    "max": 18.29,
+    "total": 365.1
+  },
+  "verdicts": {
+    "PASS": 31,
+    "PARTIAL": 5,
+    "FAIL": 4,
+    "fail_indices": [16, 17, 20, 24],
+    "partial_indices": [15, 25, 27, 32, 35]
+  }
+}

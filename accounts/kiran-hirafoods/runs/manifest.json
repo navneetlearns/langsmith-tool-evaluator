@@ -1,0 +1,15 @@
+{
+  "runs": [
+    {
+      "version": 1,
+      "file": "query_results_v1.jsonl",
+      "timestamp": "2026-12-18T08:34:57.232115",
+      "total_queries": 40,
+      "success": 40,
+      "failed": 0,
+      "avg_response_time_seconds": 9.13,
+      "empty_messages": 0,
+      "error_text": 0
+    }
+  ]
+}

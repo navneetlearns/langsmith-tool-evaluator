@@ -1,0 +1,9 @@
+# HiraFoods × Kiran — admin test-ask eval account
+# Kiran lives on WhatsApp only (owner chat); the admin console "Test ZöChief answers" endpoint is
+# the non-sending owner-chat entry point. Nothing is sent to WhatsApp; each call is single-shot.
+account_name: "HiraFoods Kiran"
+workspace_id: "c331ac11-c3e8-4d42-a8d6-b8b04127354c"
+base_url: "https://api.zotok.ai"
+auth: "admin-otp"   # login handled by the skill's zochief_login.py (test staff account, auto-OTP)
+timeout_s: 180
+# HiraFoods is a live client workspace: READ-ONLY questions only.

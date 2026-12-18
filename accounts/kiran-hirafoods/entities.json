@@ -1,0 +1,23 @@
+{
+  "workspace_id": "c331ac11-c3e8-4d42-a8d6-b8b04127354c",
+  "snapshot_date_ist": "2026-12-18",
+  "captured_at_ist": "2026-12-18 ~12:25 IST",
+  "source": "Kiran admin test-ask probes on HiraFoods (live Tally)",
+  "total_outstanding_inr": 180512,
+  "debtor_count": 3,
+  "debtors": [
+    {"name": "Krishna Traders Industries 332", "amount_inr": 94000},
+    {"name": "Tarun Traders", "amount_inr": 85280},
+    {"name": "Om Agencies", "amount_inr": 1232}
+  ],
+  "followed_up_today": ["Krishna Traders Industries 332", "Tarun Traders"],
+  "followed_up_at_ist": "11:10",
+  "not_on_today_plan": ["Om Agencies"],
+  "next_plan": "Monday 9 am IST",
+  "saved_custom_rules": [],
+  "notes": [
+    "State drifts during the day: one probe reported 2 followed up, a later one reported 1 followed up / 24 of 25 remaining.",
+    "Unprefixed owner questions route to general ZoChief; prefix 'Kiran, ' routes to Kiran.",
+    "No customers replied to follow-ups in the last 7 days (probe)."
+  ]
+}
