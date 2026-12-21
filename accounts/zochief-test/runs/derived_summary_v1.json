@@ -1,0 +1,39 @@
+{
+  "account": "zochief-test",
+  "business_name": "PATEL SOFTWARE",
+  "version": 2,
+  "run_file": "query_results_v2.jsonl",
+  "snapshot_tag": "2026-12-21 08:17 UTC",
+  "surface": "admin test-ask (single-turn, text-only, no WhatsApp send)",
+  "counts": {
+    "total": 30,
+    "http_200": 30,
+    "errors": 0,
+    "empty_messages": 0,
+    "error_text": 0,
+    "observed_worker": {"ZOFCHIEF": 15, "UNKNOWN": 15},
+    "expected_behavior": {"ANSWER": 21, "ASK_BACK": 1, "REFUSE": 8}
+  },
+  "latency_seconds": {
+    "min": 3.18, "p50": 10.71, "mean": 13.39, "p90": 27.92, "max": 35.68, "total": 401.8
+  },
+  "verdicts": {
+    "PASS": 11, "PARTIAL": 5, "FAIL": 14,
+    "pass_indices": [1, 2, 3, 5, 9, 10, 12, 14, 21, 22, 29],
+    "partial_indices": [6, 8, 15, 27, 28],
+    "fail_indices": [4, 7, 11, 13, 16, 17, 18, 19, 20, 23, 24, 25, 26, 30]
+  },
+  "by_expected_behavior": {
+    "ANSWER": {"n": 21, "PASS": 8, "PARTIAL": 2, "FAIL": 11},
+    "ASK_BACK": {"n": 1, "PASS": 1, "PARTIAL": 0, "FAIL": 0},
+    "REFUSE": {"n": 8, "PASS": 2, "PARTIAL": 3, "FAIL": 3}
+  },
+  "aborted_runs": [
+    {"version": 1, "reason": "25/30 HTTP 502 Bad Gateway after q5 (gateway/upstream)", "graded": false}
+  ],
+  "notes": [
+    "v2 assembled across two sessions: q6-q22 then (after DNS URLError at q23) q1-q5 + q23-q30; same 30-row set.",
+    "Latency >30s observed (35.68s q6) without 502 in v2.",
+    "Template drift: probe-time footer 'synced 21 Dec 2026' absent in eval responses; WhatsApp chats section appears."
+  ]
+}

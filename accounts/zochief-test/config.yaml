@@ -1,0 +1,7 @@
+# ZoChief test workspace (PATEL SOFTWARE) - admin test-ask eval account
+# workspace_id is pulled from hermes vault at setup time; do not inline-edit from chat.
+account_name: "ZoChief test workspace - Patel Software"
+workspace_id: "05409396-5ece-473f-8c55-b3809891d2a4"
+base_url: "https://api.zotok.ai"
+auth: "admin-otp"
+timeout_s: 180

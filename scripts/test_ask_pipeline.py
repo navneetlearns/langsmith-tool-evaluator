@@ -56,6 +56,8 @@ def call(method: str, url: str, token: str, body: dict | None = None, timeout: i
         except Exception:
             parsed = {"raw": raw[:1000]}
         return e.code, parsed
+    except urllib.error.URLError as e:
+        return 599, {"error": f"URLError: {e}"}
 
 
 def token_state() -> tuple[str | None, float]:
@@ -149,6 +151,11 @@ def worker_of(messages: list[str]) -> str:
         return "KIRAN"
     if text.startswith("ZöChief:") or "ZöChief:" in text[:20]:
         return "ZOFCHIEF"
+    # test-ask messages carry no "Name:" prefix; answer footers read "_Sent by ZöChief_"
+    if re.search(r"(?i)sent by\s+z[öo]chief", text):
+        return "ZOFCHIEF"
+    if re.search(r"(?i)sent by\s+kiran", text):
+        return "KIRAN"
     return "UNKNOWN"
 
 
@@ -158,6 +165,9 @@ def main() -> int:
     ap.add_argument("--run", type=int, default=None)
     ap.add_argument("--resume", type=int, default=None)
     ap.add_argument("--only", default=None, help="comma-separated 1-based query indices")
+    ap.add_argument("--pause", type=float, default=0.0, help="seconds to sleep between queries (default 0)")
+    ap.add_argument("--recover-wait", type=float, default=0.0,
+                    help="seconds to sleep after an HTTP 502 and retry that row once (default 0 = no retry)")
     args = ap.parse_args()
     account = args.account
     cfg = load_config(account)
@@ -221,15 +231,27 @@ def main() -> int:
         if idx in done:
             print(f"[{account}] q{idx} already in v{version}, skipping")
             continue
-        started = dt.datetime.now(dt.timezone.utc).isoformat()
-        t0 = time.time()
-        status, body = call("POST", url, token, {"text": qd["query"]}, timeout)
-        if status == 401:
-            refresh_token("401 on test-ask")
-            token = ensure_token(base_url)
+        attempt = 0
+        prior_errors = []
+        while True:
+            attempt += 1
+            started = dt.datetime.now(dt.timezone.utc).isoformat()
+            t0 = time.time()
             status, body = call("POST", url, token, {"text": qd["query"]}, timeout)
-        elapsed = round(time.time() - t0, 2)
-        ended = dt.datetime.now(dt.timezone.utc).isoformat()
+            if status == 401 and attempt == 1:
+                refresh_token("401 on test-ask")
+                token = ensure_token(base_url)
+                started = dt.datetime.now(dt.timezone.utc).isoformat()
+                t0 = time.time()
+                status, body = call("POST", url, token, {"text": qd["query"]}, timeout)
+            elapsed = round(time.time() - t0, 2)
+            ended = dt.datetime.now(dt.timezone.utc).isoformat()
+            if status in (502, 599) and attempt == 1 and args.recover_wait > 0:
+                prior_errors.append(f"attempt{attempt}: {status} after {elapsed}s")
+                print(f"[{account}] q{idx} 502 after {elapsed}s; waiting {args.recover_wait}s and retrying once", flush=True)
+                time.sleep(args.recover_wait)
+                continue
+            break
         messages = body.get("messages") if isinstance(body, dict) else None
         messages = messages if isinstance(messages, list) else []
         error = None
@@ -257,13 +279,17 @@ def main() -> int:
             "latency_s": elapsed,
             "http_status": status,
             "error": error,
+            "attempts": attempt,
+            "prior_errors": prior_errors,
             "started_at": started,
             "ended_at": ended,
         }
         records.append(rec)
         append(rec)
         preview = (response or error or "")[:120].replace("\n", " ")
-        print(f"q{idx:02d} {status} {elapsed:5.2f}s {preview}")
+        print(f"q{idx:02d} {status} {elapsed:5.2f}s {preview}", flush=True)
+        if args.pause and idx not in done:
+            time.sleep(args.pause)
 
     # merge carried rows for --only (append unseen prior rows)
     if args.only and carried:

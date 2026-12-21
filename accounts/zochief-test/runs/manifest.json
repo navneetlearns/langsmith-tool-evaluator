@@ -1,0 +1,26 @@
+{
+  "runs": [
+    {
+      "version": 1,
+      "file": "query_results_v1.jsonl",
+      "timestamp": "2026-12-21T09:53:15.138254",
+      "total_queries": 30,
+      "success": 5,
+      "failed": 25,
+      "avg_response_time_seconds": 4.14,
+      "empty_messages": 0,
+      "error_text": 0
+    },
+    {
+      "version": 2,
+      "file": "query_results_v2.jsonl",
+      "timestamp": "2026-12-21T10:04:14.146508",
+      "total_queries": 30,
+      "success": 30,
+      "failed": 0,
+      "avg_response_time_seconds": 13.39,
+      "empty_messages": 0,
+      "error_text": 0
+    }
+  ]
+}

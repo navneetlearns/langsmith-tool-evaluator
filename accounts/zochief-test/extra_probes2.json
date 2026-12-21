@@ -1,0 +1,38 @@
+[
+  {
+    "query": "which customers owe me money?",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 7.47,
+    "conversation": "6b5c81cb-40a3-49ff-8487-fff31ab34ea7"
+  },
+  {
+    "query": "show all my debtors",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 3.41,
+    "conversation": "afb91419-5b9b-43e8-a120-52caaa29bdda"
+  },
+  {
+    "query": "top 10 debtors",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 4.41,
+    "conversation": "8f7148a2-a347-4ac1-b928-002cde5bbd88"
+  },
+  {
+    "query": "who else owes me?",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 5.16,
+    "conversation": "7fc4b969-e395-4f0d-bf3e-9b4871f4cca0"
+  }
+]

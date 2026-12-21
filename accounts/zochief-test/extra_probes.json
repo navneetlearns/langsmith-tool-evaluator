@@ -1,0 +1,47 @@
+[
+  {
+    "query": "Full list",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 4.56,
+    "conversation": "57440643-e262-4187-a602-efca2f13c02a"
+  },
+  {
+    "query": "list all my customers with outstanding",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 2.67,
+    "conversation": "4394d5da-3a19-4c84-aae6-13fe378304f0"
+  },
+  {
+    "query": "show me top 5 debtors",
+    "http_status": 200,
+    "messages": [
+      "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 4.98,
+    "conversation": "f1aecad7-f928-4237-bee4-689bc5533c77"
+  },
+  {
+    "query": "how much does Best Systems Pvt Ltd owe?",
+    "http_status": 200,
+    "messages": [
+      "*PATEL SOFTWARE*\n\n*Best Systems Pvt Ltd* owes you *₹4,11,219*.\n\n• *Opening balance* — ₹4,11,219, unchanged since\n• *Among your customers* — 2nd largest of 12 who owe you ₹19,47,926 in all\n\n_Your Tally data has no bills or payments for this customer, only balances._\n\n_From your Tally data, last synced 21 Dec 2026_\n\n_Sent by ZöChief_\n\n[Send reminder]"
+    ],
+    "latency_s": 19.63,
+    "conversation": "37165e53-a4a8-4b1e-a8b0-d4f347a2fdb3"
+  },
+  {
+    "query": "how much does All India Computer Institute owe?",
+    "http_status": 200,
+    "messages": [
+      "Send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+    ],
+    "latency_s": 4.79,
+    "conversation": "698efe17-6b44-4087-8cfa-a6a0dc5a5986"
+  }
+]

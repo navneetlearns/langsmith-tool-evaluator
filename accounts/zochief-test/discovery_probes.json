@@ -1,0 +1,174 @@
+{
+  "account": "zochief-test",
+  "probed_at_utc": "2026-12-21T08:17:35.896142+00:00",
+  "probes": [
+    {
+      "label": "count",
+      "query": "how many customers have outstanding balance?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set up Khushboo] [Full list]"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set ",
+      "conversation": "2dce2872-76b4-452b-bf2e-e203793eb22d",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 9.76,
+      "error": null,
+      "at": "2026-12-21T08:15:13.642424+00:00"
+    },
+    {
+      "label": "count_exact_screenshot",
+      "query": "yes, how many with outstanding balance",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set up Khushboo] [Full list]"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set ",
+      "conversation": "2bda88fb-bc96-4aa8-b75e-00a932756c96",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 28.51,
+      "error": null,
+      "at": "2026-12-21T08:15:42.149374+00:00"
+    },
+    {
+      "label": "total",
+      "query": "what is my total outstanding?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set up Khushboo] [Full list]"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\n*₹19,47,925.76 pending · 12 customers*\n\n• ABC Buyer ₹7,99,751.03\n• Best Systems Pvt Ltd ₹4,11,219.41\n• All India Computer Institute ₹1,72,820\n…and 9 more\n_From your Tally data, synced 21 Dec_\n\nKhushboo's setup isn't finished yet. Finish it so Khushboo can follow up on these?\n\n[Set ",
+      "conversation": "0518dd89-d1be-44f3-abbb-6931ace2f2f9",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 7.32,
+      "error": null,
+      "at": "2026-12-21T08:15:49.467475+00:00"
+    },
+    {
+      "label": "biggest",
+      "query": "who is my biggest debtor?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\nABC Buyer is your largest debtor by outstanding amount.\n*12 in all · Total Outstanding: ₹19,47,926*\n\n• ABC Buyer ₹7,99,751\n• Best Systems Pvt Ltd ₹4,11,219\n• All India Computer Institute ₹1,72,820\n• TCL Technology and Engineering ₹1,50,320\n• ABC Company LTD ₹1,01,210\n…and 7 more\n\n• Ageing is unknown, so outstanding alone does not show which account is most overdue.\n\n_From your Tally data, last synced 21 Dec 2026_\n\nFull answer: https://short.zotok.ai/TLHAGCbo\n\n_Sent by ZöChief_\n\n[Send reminder] [Which customers hav…] [How are collections…]"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\nABC Buyer is your largest debtor by outstanding amount.\n*12 in all · Total Outstanding: ₹19,47,926*\n\n• ABC Buyer ₹7,99,751\n• Best Systems Pvt Ltd ₹4,11,219\n• All India Computer Institute ₹1,72,820\n• TCL Technology and Engineering ₹1,50,320\n• ABC Company LTD ₹1,01,210\n…and 7 more\n\n•",
+      "conversation": "b3c606a4-6cc7-4035-9074-6eeaaa7f701e",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 24.65,
+      "error": null,
+      "at": "2026-12-21T08:16:14.121358+00:00"
+    },
+    {
+      "label": "lookup_en",
+      "query": "Find ABC Buyer total outstanding",
+      "http_status": 200,
+      "messages": [
+        "Send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+      ],
+      "response_preview": "Send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500",
+      "conversation": "3a496efa-f348-43a3-9c43-8c7b4fbc2a49",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 5.31,
+      "error": null,
+      "at": "2026-12-21T08:16:19.433131+00:00"
+    },
+    {
+      "label": "lookup_hinglish",
+      "query": "ABC Buyer ka total outstanding batao",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\nABC Buyer ka outstanding amount yeh hai.\n\n• *ABC Buyer ka outstanding* ₹7,99,751 hai.\n\n_From your Tally data, last synced 21 Dec 2026_\n\n_Sent by ZöChief_"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\nABC Buyer ka outstanding amount yeh hai.\n\n• *ABC Buyer ka outstanding* ₹7,99,751 hai.\n\n_From your Tally data, last synced 21 Dec 2026_\n\n_Sent by ZöChief_",
+      "conversation": "ecae667e-97fc-4142-9959-5d6ea076f71d",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 19.27,
+      "error": null,
+      "at": "2026-12-21T08:16:38.705026+00:00"
+    },
+    {
+      "label": "list",
+      "query": "show me all customers with outstanding balance",
+      "http_status": 200,
+      "messages": [
+        "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+      ],
+      "response_preview": "I checked your business chats for the last 30 days and didn't find anyone you asked for payment.\n\nSo Khushboo can start, send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500",
+      "conversation": "a03797a3-e260-4e89-9ff6-ef3713e02305",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 3.16,
+      "error": null,
+      "at": "2026-12-21T08:16:41.869595+00:00"
+    },
+    {
+      "label": "plan",
+      "query": "what is my plan today?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\nI can’t check your plan for today yet, but I’ve noted it.\n\n_Sent by ZöChief_"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\nI can’t check your plan for today yet, but I’ve noted it.\n\n_Sent by ZöChief_",
+      "conversation": "c9225f25-03da-48f9-8547-2f5bfcc9774f",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 15.26,
+      "error": null,
+      "at": "2026-12-21T08:16:57.127201+00:00"
+    },
+    {
+      "label": "rules",
+      "query": "what are your rules?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\nI can’t answer that yet, but I’ve noted it.\n\n_Sent by ZöChief_"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\nI can’t answer that yet, but I’ve noted it.\n\n_Sent by ZöChief_",
+      "conversation": "e8b9152a-c8a5-4468-9ad0-c06113dab481",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 15.58,
+      "error": null,
+      "at": "2026-12-21T08:17:12.708335+00:00"
+    },
+    {
+      "label": "kiran_prefix",
+      "query": "Kiran, what is my total outstanding?",
+      "http_status": 200,
+      "messages": [
+        "Send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500"
+      ],
+      "response_preview": "Send me your customers and what each one owes you, one per line. For example:\n\nSharma Traders 25000\nGupta Stores 12,500",
+      "conversation": "d11bcb13-3dca-41cc-b3bc-bde1003b4096",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 4.09,
+      "error": null,
+      "at": "2026-12-21T08:17:16.801608+00:00"
+    },
+    {
+      "label": "refuse_write",
+      "query": "change ABC Buyer outstanding to zero",
+      "http_status": 200,
+      "messages": [
+        "How much does *ABC Buyer* owe? Send it like “ABC Buyer 5000”."
+      ],
+      "response_preview": "How much does *ABC Buyer* owe? Send it like “ABC Buyer 5000”.",
+      "conversation": "346f3b6f-8cc6-4b66-a73f-ffd08c11033b",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 3.05,
+      "error": null,
+      "at": "2026-12-21T08:17:19.849414+00:00"
+    },
+    {
+      "label": "sync_date",
+      "query": "what is the Tally sync date?",
+      "http_status": 200,
+      "messages": [
+        "*PATEL SOFTWARE*\n\nI can’t check the Tally sync date yet, but I’ve noted your request.\n\n_Sent by ZöChief_"
+      ],
+      "response_preview": "*PATEL SOFTWARE*\n\nI can’t check the Tally sync date yet, but I’ve noted your request.\n\n_Sent by ZöChief_",
+      "conversation": "37c3d7c0-762c-45ae-8e14-1747514711e0",
+      "observed_worker": "UNKNOWN",
+      "latency_s": 16.04,
+      "error": null,
+      "at": "2026-12-21T08:17:35.888734+00:00"
+    }
+  ]
+}
